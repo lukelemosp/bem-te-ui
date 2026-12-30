@@ -91,6 +91,27 @@ type Tela struct {
 	Captura string `json:"captura,omitempty"` // data URI JPEG
 }
 
+// Como cada verificação foi obtida.
+const (
+	Medido     = "medido"
+	PeloAgente = "avaliado pelo seu agente"
+)
+
+// Marcas que antecedem o identificador: no fim do Markdown, à vista, e em um comentário do PDF.
+const (
+	MarcaMarkdown = "bem-te-ui:identificador "
+	MarcaPDF      = "%bem-te-ui:identificador "
+)
+
+// Identificador resume a avaliação nos arquivos baixados, para comparar depois.
+type Identificador struct {
+	Arquivo      string            `json:"arquivo"`
+	Data         string            `json:"data"`
+	Alvo         string            `json:"alvo"`
+	Verificacoes map[string]string `json:"verificacoes"`
+	Agente       []string          `json:"agente,omitempty"`
+}
+
 // Mudanca é uma verificação cuja situação importa na comparação.
 type Mudanca struct {
 	ID     string `json:"id"`
@@ -126,6 +147,7 @@ type Historico struct {
 
 // Relatorio é a saída completa de uma avaliação.
 type Relatorio struct {
+	Arquivo      string        `json:"arquivo,omitempty"` // nome do arquivo, sem extensão
 	Versao       string        `json:"versao"`
 	Alvo         string        `json:"alvo"`
 	Titulo       string        `json:"titulo"`
@@ -142,7 +164,18 @@ type Relatorio struct {
 func (r *Relatorio) Achados() []Verificacao {
 	var a []Verificacao
 	for _, v := range r.Verificacoes {
-		if v.Situacao == Reprovada {
+		if v.Situacao == Reprovada && v.ObtidoPor != PeloAgente {
+			a = append(a, v)
+		}
+	}
+	return a
+}
+
+// DoAgente devolve o que o agente da pessoa avaliou. Fica à parte e não entra nas notas.
+func (r *Relatorio) DoAgente() []Verificacao {
+	var a []Verificacao
+	for _, v := range r.Verificacoes {
+		if v.ObtidoPor == PeloAgente {
 			a = append(a, v)
 		}
 	}
@@ -160,7 +193,7 @@ func Pontuar(vs []Verificacao, categoria string, corrigidas ...string) *int {
 	}
 	var ok, total int
 	for _, v := range vs {
-		if v.Categoria != categoria || (v.Situacao != Aprovada && v.Situacao != Reprovada) {
+		if v.ObtidoPor == PeloAgente || v.Categoria != categoria || (v.Situacao != Aprovada && v.Situacao != Reprovada) {
 			continue
 		}
 		total += int(v.Severidade)

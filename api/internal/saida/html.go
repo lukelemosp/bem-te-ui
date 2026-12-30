@@ -38,7 +38,7 @@ var pagina = template.Must(template.New("relatorio").Funcs(template.FuncMap{
 func HTML(r *modelo.Relatorio) (string, error) {
 	var b strings.Builder
 	err := pagina.Execute(&b, map[string]any{
-		"R": r, "Achados": r.Achados(), "Bons": porSituacao(r, modelo.Aprovada),
+		"R": r, "Achados": r.Achados(), "Agente": r.DoAgente(), "Medidas": len(r.Verificacoes) - len(r.DoAgente()), "Bons": porSituacao(r, modelo.Aprovada),
 		"Limites": Limites, "Referencias": referencias(r),
 	})
 	return b.String(), err

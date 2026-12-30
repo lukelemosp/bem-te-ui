@@ -34,7 +34,7 @@ func executar() error {
 	formatos := flag.String("formatos", "md,pdf", "formatos separados por vírgula: md, pdf, json, testes")
 	local := flag.Bool("rede-local", false, "permite avaliar localhost e endereços da rede interna")
 	var anteriores []*avaliacao.Anterior
-	flag.Func("anterior", "relatório de uma avaliação anterior, em .md ou .json (pode repetir)", func(c string) error {
+	flag.Func("anterior", "relatório de uma avaliação anterior, em .md, .pdf ou .json (pode repetir)", func(c string) error {
 		b, err := os.ReadFile(c)
 		if err != nil {
 			return err
@@ -93,7 +93,8 @@ func executar() error {
 	if err := os.MkdirAll(*pasta, 0o755); err != nil {
 		return err
 	}
-	base := filepath.Join(*pasta, "bem-te-ui-"+foraDoNome.ReplaceAllString(u.Hostname(), "-")+"-"+agora.Format("2006-01-02-1504"))
+	rel.Arquivo = "bem-te-ui-" + foraDoNome.ReplaceAllString(u.Hostname(), "-") + "-" + agora.Format("2006-01-02-150405")
+	base := filepath.Join(*pasta, rel.Arquivo)
 	gravar := func(sufixo string, b []byte) error {
 		if err := os.WriteFile(base+sufixo, b, 0o644); err != nil {
 			return err
@@ -130,6 +131,9 @@ func executar() error {
 		b, err := nav.PDF(h)
 		if err != nil {
 			return fmt.Errorf("não foi possível gerar o PDF: %w", err)
+		}
+		if b, err = saida.IdentificarPDF(b, rel); err != nil {
+			return err
 		}
 		return gravar(".pdf", b)
 	}

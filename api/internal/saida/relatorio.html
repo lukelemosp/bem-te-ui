@@ -24,6 +24,7 @@ a { color: #1B5F55; } .sec { color: #655B52; } .peq { font-size: 9pt; }
 .s1 { color: #5A524A; background: #EDE6DB; } .s2 { color: #73540A; background: #FBEFC9; } .s3 { color: #94431A; background: #FBE3D2; } .s4 { color: #96303A; background: #F9DEDD; }
 .oc li { margin-bottom: 4pt; break-inside: avoid; }
 table { border-collapse: collapse; width: 100%; margin-bottom: 9pt; } th, td { text-align: left; padding: 4pt 6pt; border-bottom: 1px solid #E8DDCD; }
+.agente { border-style: dashed; }
 .teste { break-inside: avoid; margin-bottom: 11pt; }
 </style>
 </head>
@@ -40,6 +41,10 @@ table { border-collapse: collapse; width: 100%; margin-bottom: 9pt; } th, td { t
 
 <div class="telas">{{range .R.Telas}}{{if .Captura}}<figure{{if lt .Largura 600}} class="m"{{end}}><img src="{{imagem .Captura}}" alt="Captura da página: {{.Nome}}"><figcaption class="sec peq">{{.Nome}}</figcaption></figure>{{end}}{{end}}</div>
 {{if .R.Avisos}}<h2>Avisos</h2><ul>{{range .R.Avisos}}<li>{{.}}</li>{{end}}</ul>{{end}}
+
+<h2>Quem avaliou</h2>
+<p><b>Bem-te-UI:</b> {{.Medidas}} verificações medidas por regras. São elas que formam as notas.</p>
+<p><b>Seu agente de IA:</b> {{if .Agente}}{{len .Agente}} itens, reunidos em “Avaliado pelo seu agente”. São interpretação, não medição, e não entram nas notas nem no comparativo.{{else}}nada foi avaliado por agente neste relatório.{{end}}</p>
 
 {{with .R.Historico}}<h2>Evolução</h2>
 <p class="sec peq">{{notaComparacao}}</p>
@@ -63,6 +68,12 @@ table { border-collapse: collapse; width: 100%; margin-bottom: 9pt; } th, td { t
 <ol class="oc peq">{{range .Ocorrencias}}<li><code>{{.Seletor}}</code>{{if .Medido}}<br>Medido: {{.Medido}}{{end}}{{if .Esperado}}. Esperado: {{.Esperado}}{{end}}<br><span class="sec">{{.Tela}}</span></li>{{end}}</ol>
 {{with resto .}}{{if gt . 0}}<p class="sec peq">Há mais {{.}} não listados.</p>{{end}}{{end}}
 </section>{{else}}<p>Nada falhou no que foi verificado. O plano de testes mostra o que ainda depende de pessoas.</p>{{end}}
+
+{{if .Agente}}<h2>Avaliado pelo seu agente</h2>
+<p>Interpretação do agente de IA que você usou. Não é medição do Bem-te-UI: confira antes de corrigir.</p>
+{{range .Agente}}<section class="achado agente"><span class="selo s1">Pelo seu agente</span><h3>{{.Titulo}}</h3>
+<p class="sec peq">{{.ID}} · {{.Criterio}} · {{.Situacao}}</p>{{if .Correcao}}<p><b>Correção sugerida:</b> {{.Correcao}}</p>{{end}}
+<ul class="peq">{{range .Ocorrencias}}<li><code>{{.Seletor}}</code> {{.Medido}}</li>{{end}}</ul></section>{{end}}{{end}}
 
 <h2>Plano de testes</h2>
 <p>O que a avaliação automática não conclui.</p>

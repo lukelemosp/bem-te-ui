@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
+	"maps"
 	"net/url"
 	"regexp"
 	"sort"
@@ -12,18 +13,18 @@ import (
 
 	"github.com/lukelemosp/bem-te-ui/api/internal/catalogo"
 	"github.com/lukelemosp/bem-te-ui/api/internal/modelo"
-	"gopkg.in/yaml.v3"
 )
 
 const (
-	maxArquivo    = 8 << 20
-	maxCabecalho  = 64 << 10
+	maxArquivo    = 25 << 20
 	maxAnteriores = 20
 )
 
 // Anterior é o que se aproveita de um relatório antigo. O arquivo vem de fora,
 // então nenhum texto livre dele é usado, só data, endereço, identificadores e situações.
 type Anterior struct {
+	Arquivo   string
+	PDF       bool
 	Data      time.Time
 	Alvo      string
 	Situacoes map[string]string
@@ -31,8 +32,8 @@ type Anterior struct {
 
 var (
 	idValido      = regexp.MustCompile(`^[A-Z0-9]{3,5}-[a-z0-9-]{1,60}$`)
-	errAnterior   = errors.New("o arquivo não é um relatório do Bem-te-UI em .md ou .json")
-	errSemDados   = errors.New("o relatório é de uma versão antiga, sem os dados para comparar")
+	errAnterior   = errors.New("o arquivo não é um relatório do Bem-te-UI em .md, .pdf ou .json")
+	errSemDados   = errors.New("não encontrei o identificador do Bem-te-UI neste arquivo; envie o original, como foi baixado")
 	errMuitos     = errors.New("envie no máximo 20 relatórios anteriores")
 	errGrande     = errors.New("o arquivo é grande demais para ser um relatório")
 	errDataFutura = errors.New("o relatório anterior tem data posterior a esta avaliação")
@@ -43,38 +44,42 @@ func LerAnterior(b []byte) (*Anterior, error) {
 	if len(b) > maxArquivo {
 		return nil, errGrande
 	}
-	b = bytes.TrimPrefix(b, []byte("\xef\xbb\xbf"))
-	b = bytes.ReplaceAll(b, []byte("\r\n"), []byte("\n"))
-	var data, alvo string
+	b = bytes.TrimSpace(bytes.TrimPrefix(b, []byte("\xef\xbb\xbf")))
+	var data, alvo, arquivo string
+	pdf := bytes.HasPrefix(b, []byte("%PDF-"))
 	sit := map[string]string{}
-	if bytes.HasPrefix(b, []byte("---\n")) {
-		fim := bytes.Index(b[4:min(len(b), maxCabecalho)], []byte("\n---"))
-		if fim < 0 {
-			return nil, errAnterior
-		}
-		var c struct {
-			Gerador, Alvo, Data string
-			Verificacoes        map[string]string
-		}
-		if yaml.Unmarshal(b[4:4+fim], &c) != nil || c.Gerador != "Bem-te-UI" {
-			return nil, errAnterior
-		}
-		data, alvo, sit = c.Data, c.Alvo, c.Verificacoes
-	} else {
+	if bytes.HasPrefix(b, []byte("{")) {
 		var r modelo.Relatorio
 		if json.Unmarshal(b, &r) != nil || r.Versao == "" {
 			return nil, errAnterior
 		}
-		data, alvo = r.Data, r.Alvo
+		data, alvo, arquivo = r.Data, r.Alvo, r.Arquivo
 		for _, v := range r.Verificacoes {
-			sit[v.ID] = v.Situacao
+			if v.ObtidoPor != modelo.PeloAgente {
+				sit[v.ID] = v.Situacao
+			}
 		}
+	} else {
+		marca := modelo.MarcaMarkdown
+		if pdf {
+			marca = modelo.MarcaPDF
+		}
+		// O nosso é sempre o último: um texto igual vindo da página avaliada não conta.
+		i := bytes.LastIndex(b, []byte("\n"+marca))
+		if i < 0 {
+			return nil, errSemDados
+		}
+		var id modelo.Identificador
+		if json.NewDecoder(bytes.NewReader(b[i+1+len(marca):])).Decode(&id) != nil {
+			return nil, errAnterior
+		}
+		data, alvo, arquivo, sit = id.Data, id.Alvo, id.Arquivo, id.Verificacoes
 	}
 	d, err := time.Parse(time.RFC3339, data)
 	if err != nil {
 		return nil, errAnterior
 	}
-	a := &Anterior{Data: d, Alvo: SemCredencial(alvo), Situacoes: map[string]string{}}
+	a := &Anterior{Arquivo: arquivo, PDF: pdf, Data: d, Alvo: SemCredencial(alvo), Situacoes: map[string]string{}}
 	for id, s := range sit {
 		switch s {
 		case modelo.Aprovada, modelo.Reprovada, modelo.Inconclusiva, modelo.NaoAplicavel:
@@ -97,6 +102,38 @@ func pagina(s string) string {
 	return strings.TrimPrefix(strings.ToLower(u.Hostname()), "www.") + strings.TrimSuffix(u.Path, "/")
 }
 
+// juntar reconhece os arquivos de uma mesma avaliação, como o .md e o .pdf, e confere se dizem o mesmo.
+// O PDF tem preferência, por ser mais difícil de alterar sem querer.
+func juntar(todos []*Anterior) (unicos, divergem []*Anterior) {
+	pos, marcado := map[string]int{}, map[string]bool{}
+	for _, a := range todos {
+		k := a.Arquivo
+		if k == "" {
+			k = a.Data.Format(time.RFC3339) + " " + a.Alvo
+		}
+		i, ha := pos[k]
+		if !ha {
+			pos[k] = len(unicos)
+			unicos = append(unicos, a)
+			continue
+		}
+		b := unicos[i]
+		if !marcado[k] && (!a.Data.Equal(b.Data) || a.Alvo != b.Alvo || !maps.Equal(a.Situacoes, b.Situacoes)) {
+			marcado[k] = true
+		}
+		if a.PDF && !b.PDF {
+			unicos[i] = a
+		}
+	}
+	for k, i := range pos {
+		if marcado[k] {
+			divergem = append(divergem, unicos[i])
+		}
+	}
+	sort.Slice(divergem, func(i, j int) bool { return divergem[i].Data.Before(divergem[j].Data) })
+	return unicos, divergem
+}
+
 // Comparar acrescenta ao relatório a evolução em relação às avaliações anteriores.
 func Comparar(rel *modelo.Relatorio, anteriores []*Anterior) error {
 	if len(anteriores) == 0 {
@@ -109,17 +146,13 @@ func Comparar(rel *modelo.Relatorio, anteriores []*Anterior) error {
 	if err != nil {
 		return err
 	}
-	as := append([]*Anterior{}, anteriores...)
+	as, divergem := juntar(anteriores)
 	sort.SliceStable(as, func(i, j int) bool { return as[i].Data.Before(as[j].Data) })
 	h := &modelo.Historico{}
 	var usados []*Anterior
 	for _, a := range as {
 		if a.Data.After(agora) {
 			return errDataFutura
-		}
-		// O mesmo relatório pode ter sido enviado em .md e em .json.
-		if n := len(usados); n > 0 && usados[n-1].Data.Equal(a.Data) && usados[n-1].Alvo == a.Alvo {
-			continue
 		}
 		usados = append(usados, a)
 		p := modelo.Ponto{Data: a.Data.Format(time.RFC3339), Alvo: a.Alvo, OutraPagina: pagina(a.Alvo) != pagina(rel.Alvo), Notas: map[string]modelo.Par{}}
@@ -147,6 +180,9 @@ func Comparar(rel *modelo.Relatorio, anteriores []*Anterior) error {
 	}
 	atuais := map[string]bool{}
 	for _, v := range rel.Verificacoes {
+		if v.ObtidoPor == modelo.PeloAgente {
+			continue
+		}
 		atuais[v.ID] = true
 		antes, havia := ultimo.Situacoes[v.ID]
 		m := modelo.Mudanca{ID: v.ID, Titulo: v.Titulo}
@@ -178,6 +214,9 @@ func Comparar(rel *modelo.Relatorio, anteriores []*Anterior) error {
 		h.AConfirmar = append(h.AConfirmar, modelo.Mudanca{ID: id, Titulo: tituloDoCatalogo(id)})
 	}
 	rel.Historico = h
+	for _, a := range divergem {
+		rel.Avisos = append(rel.Avisos, "Os arquivos enviados da avaliação de "+a.Data.Format("02/01/2006, 15:04")+" não coincidem entre si. Algum foi alterado depois de baixado. O comparativo usa o PDF, quando enviado.")
+	}
 	return nil
 }
 
@@ -195,7 +234,7 @@ func notasComuns(vs []modelo.Verificacao, antes map[string]string, categoria str
 	concluida := func(s string) bool { return s == modelo.Aprovada || s == modelo.Reprovada }
 	var velhas, novas []modelo.Verificacao
 	for _, v := range vs {
-		if s := antes[v.ID]; v.Categoria == categoria && concluida(s) && concluida(v.Situacao) {
+		if s := antes[v.ID]; v.ObtidoPor != modelo.PeloAgente && v.Categoria == categoria && concluida(s) && concluida(v.Situacao) {
 			novas = append(novas, v)
 			v.Situacao = s
 			velhas = append(velhas, v)

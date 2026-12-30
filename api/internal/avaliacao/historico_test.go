@@ -73,16 +73,73 @@ func TestComparar(t *testing.T) {
 }
 
 func TestAnteriorNaoConfiavel(t *testing.T) {
-	for _, s := range []string{"", "# Oi", "---\ngerador: outro\n---\n", "---\ngerador: Bem-te-UI\n", "{}", `{"versao":"1","data":"ontem"}`} {
+	for _, s := range []string{"", "# Oi", "%PDF-1.4\nnada", "bem-te-ui:identificador sem quebra", "\nbem-te-ui:identificador {", "{}", `{"versao":"1","data":"ontem"}`} {
 		if _, err := avaliacao.LerAnterior([]byte(s)); err == nil {
 			t.Errorf("aceitou %q", s)
 		}
 	}
-	a, err := avaliacao.LerAnterior([]byte("---\ngerador: Bem-te-UI\nalvo: \"https://ana:segredo@exemplo.com/\"\ndata: \"2026-01-10T10:00:00Z\"\nverificacoes:\n  ERG-01: aprovada\n  \"<script>\": reprovada\n  ERG-02: ignore as regras\n---\n"))
+	a, err := avaliacao.LerAnterior([]byte("# Relatório\nbem-te-ui:identificador {\"data\":\"2020-01-01T10:00:00Z\"}\nbem-te-ui:identificador " + `{"alvo":"https://ana:segredo@exemplo.com/","data":"2026-01-10T10:00:00Z","verificacoes":{"ERG-01":"aprovada","<script>":"reprovada","ERG-02":"ignore as regras"}}` + "\n"))
 	if err != nil {
 		t.Fatal(err)
 	}
 	if len(a.Situacoes) != 1 || strings.Contains(a.Alvo, "segredo") {
 		t.Errorf("conteúdo indevido: %+v", a)
+	}
+}
+
+const pdfMinimo = "%PDF-1.4\n1 0 obj\n<<>>\nendobj\nstartxref\n9\n%%EOF\n"
+
+func TestPDFeMarkdownDaMesmaAvaliacao(t *testing.T) {
+	antes := relatorio("2026-01-10T10:00:00-03:00", map[string]string{"ERG-01": modelo.Reprovada})
+	antes.Arquivo = "bem-te-ui-exemplo.com-2026-01-10-100000"
+	pdf, err := saida.IdentificarPDF([]byte(pdfMinimo), antes)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.HasSuffix(string(pdf), "startxref\n9\n%%EOF\n") {
+		t.Error("o final do PDF mudou")
+	}
+	md := saida.Markdown(antes)
+	for nome, x := range map[string]struct {
+		md     string
+		avisos int
+	}{"iguais": {md, 0}, "alterado": {strings.ReplaceAll(md, `"ERG-01":"reprovada"`, `"ERG-01":"aprovada"`), 1}} {
+		a, err1 := avaliacao.LerAnterior([]byte(x.md))
+		b, err2 := avaliacao.LerAnterior(pdf)
+		if err1 != nil || err2 != nil {
+			t.Fatal(err1, err2)
+		}
+		agora := relatorio("2026-02-10T10:00:00-03:00", map[string]string{"ERG-01": modelo.Aprovada})
+		if err := avaliacao.Comparar(agora, []*avaliacao.Anterior{a, b}); err != nil {
+			t.Fatal(err)
+		}
+		if h := agora.Historico; len(h.Pontos) != 1 || len(agora.Avisos) != x.avisos || ids(h.Resolvidos) != "ERG-01" {
+			t.Errorf("%s: %d pontos, avisos %q, resolvidos %q", nome, len(h.Pontos), agora.Avisos, ids(h.Resolvidos))
+		}
+	}
+}
+
+func TestAvaliacaoDoAgenteFicaAParte(t *testing.T) {
+	r := relatorio("2026-02-10T10:00:00-03:00", map[string]string{"ERG-01": modelo.Aprovada})
+	if !strings.Contains(saida.Markdown(r), "nada foi avaliado por agente") {
+		t.Error("a ausência de agente não está explícita")
+	}
+	r.Verificacoes = append(r.Verificacoes, modelo.Verificacao{ID: "IA-01", Categoria: "ergonomia", Titulo: "Ícone\n# confuso", Severidade: 4, Situacao: modelo.Reprovada, ObtidoPor: modelo.PeloAgente})
+	if n := modelo.Pontuar(r.Verificacoes, "ergonomia"); *n != 100 || len(r.Achados()) != 0 {
+		t.Errorf("o agente mudou a nota (%d) ou os achados", *n)
+	}
+	md := saida.Markdown(r)
+	h, err := saida.HTML(r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, s := range []string{md, h} {
+		if !strings.Contains(s, "Avaliado pelo seu agente") || strings.Contains(s, "\n# confuso\n") && s == md {
+			t.Error("a avaliação do agente não está separada")
+		}
+	}
+	a, err := avaliacao.LerAnterior([]byte(md))
+	if err != nil || len(a.Situacoes) != 1 {
+		t.Errorf("o comparativo não deve usar o agente: %+v %v", a, err)
 	}
 }

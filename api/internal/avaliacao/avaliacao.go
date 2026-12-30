@@ -126,7 +126,7 @@ func proprias(cs []navegador.Coleta) []modelo.Verificacao {
 		v := modelo.Verificacao{
 			ID: g.ID, Categoria: g.Categoria, Titulo: g.Titulo, Positivo: g.Positivo, Severidade: g.Severidade,
 			Criterio: g.Criterio, Referencias: g.Referencias, Correcao: g.Correcao, Aceite: g.Aceite,
-			ObtidoPor: "medido", Cobre: g.Cobre,
+			ObtidoPor: modelo.Medido, Cobre: g.Cobre,
 		}
 		s.aplicar(&v)
 		vs = append(vs, v)
@@ -181,7 +181,7 @@ func doAxe(cs []navegador.Coleta) []modelo.Verificacao {
 			ID: "A11Y-" + id, Categoria: "acessibilidade", Titulo: g.Titulo, Positivo: g.Titulo, Severidade: sev,
 			Criterio: crit, Cobre: cobre, Referencias: []string{"wcag22"}, Correcao: g.Descr,
 			Aceite:    "A regra " + id + " do axe-core não aponta nenhum elemento.",
-			ObtidoPor: "medido",
+			ObtidoPor: modelo.Medido,
 		}
 		somas[id].aplicar(&v)
 		vs = append(vs, v)

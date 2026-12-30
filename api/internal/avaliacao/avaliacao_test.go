@@ -69,7 +69,9 @@ func TestPaginas(t *testing.T) {
 		}
 
 		md := saida.Markdown(r)
-		if strings.Contains(md, "\n```") || !strings.Contains(md, "```` <script>") {
+		// O único bloco de código permitido é o do identificador, no fim.
+		corpo, _, _ := strings.Cut(md, "\n## Identificador\n")
+		if strings.Contains(corpo, "\n```") || strings.Count(md, "\n```") != 2 || !strings.Contains(md, "```` <script>") {
 			t.Error("o título da página escapou da cerca no Markdown")
 		}
 		h, err := saida.HTML(r)
