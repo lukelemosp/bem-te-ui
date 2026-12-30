@@ -184,3 +184,12 @@ section.painel { gap: .75rem; }
   .rodape { flex-direction: column; align-items: stretch; padding: 1rem; }
   .rodape ul { flex-wrap: wrap; gap: 0 1rem; }
 }
+
+/* Troca de página: o cabeçalho fica parado e só o conteúdo muda, com um esmaecer curto. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .cabecalho { view-transition-name: cabecalho; }
+  ::view-transition-group(*) { animation-duration: .2s; }
+  ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .2s; }
+  ::view-transition-group(cabecalho) { z-index: 1; }
+}

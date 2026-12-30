@@ -12,7 +12,11 @@ try {
   const { montar, rotas } = await servidor.ssrLoadModule("/src/montar.js");
   for (const caminho of Object.keys(rotas)) {
     await mkdir(`dist${caminho}`, { recursive: true });
-    await writeFile(`dist${caminho}index.html`, montar(caminho, arquivos));
+    const html = montar(caminho, arquivos);
+    for (const [link] of html.matchAll(/<a\b[^>]*href="https?:[^>]*>/g)) {
+      if (!link.includes('target="_blank"')) throw new Error(`Link externo sem nova aba em ${caminho}: ${link}`);
+    }
+    await writeFile(`dist${caminho}index.html`, html);
     console.log(`dist${caminho}index.html`);
   }
 } finally {

@@ -1,4 +1,5 @@
 <script>
+  import Externo from "./Externo.svelte";
   import Icone from "./Icone.svelte";
   import { REPOSITORIO } from "./enderecos.js";
 
@@ -38,7 +39,7 @@
   <ul>
     <li class="so-largo">Nada é armazenado</li>
     <li><a href="/privacidade/">Privacidade</a></li>
-    <li><a href="{REPOSITORIO}/issues/new/choose">Sugerir ou relatar</a></li>
-    <li><a href={REPOSITORIO}>Código no GitHub</a></li>
+    <li><Externo href="{REPOSITORIO}/issues/new/choose">Sugerir ou relatar</Externo></li>
+    <li><Externo href={REPOSITORIO}>Código no GitHub</Externo></li>
   </ul>
 </footer>

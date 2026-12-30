@@ -1,4 +1,5 @@
 <script>
+  import Externo from "./Externo.svelte";
   import Icone from "./Icone.svelte";
   import { REPOSITORIO } from "./enderecos.js";
 
@@ -150,7 +151,7 @@
   <button class="botao principal" type="submit"><Icone nome="seta" tamanho={18} />Avaliar interface</button>
   <div role="status">
     {#if pronto}
-      <p class="aviso">Tudo certo com os dados, mas a avaliação ainda não funciona por aqui. Nada foi enviado. Por enquanto, <a href="{REPOSITORIO}#como-usar">rode o Bem-te-UI no seu computador</a>.</p>
+      <p class="aviso">Tudo certo com os dados, mas a avaliação ainda não funciona por aqui. Nada foi enviado. Por enquanto, <Externo href="{REPOSITORIO}#como-usar">rode o Bem-te-UI no seu computador</Externo>.</p>
     {/if}
   </div>
 </form>
