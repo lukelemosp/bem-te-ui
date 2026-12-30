@@ -17,4 +17,5 @@ avaliar() { # página, como dist/sobre/index.html
 }
 export -f avaliar; export OFICINA
 # Três por vez, para não disputar memória entre os navegadores.
-find dist -name index.html | sort | xargs -P 3 -I{} bash -c 'avaliar "$1"' _ {}
+# As partes do relatório ficam depois do "#", na mesma página.
+{ find dist -name index.html | sort; printf 'dist/relatorio/#%s\n' testes TST-01 A11Y-color-contrast explica-ergonomia; } | xargs -P 3 -I{} bash -c 'avaliar "$1"' _ {}

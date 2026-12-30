@@ -1,14 +1,26 @@
 import { render } from "svelte/server";
 import Pagina from "./Pagina.svelte";
+import exemplo from "../exemplo/exemplo.json";
+import { pontuar } from "./relatorio/calculos.js";
 import { temas } from "./conhecimento/temas.js";
 import Conhecimento from "./paginas/Conhecimento.svelte";
 import EmObras from "./paginas/EmObras.svelte";
 import Inicio from "./paginas/Inicio.svelte";
 import Privacidade from "./paginas/Privacidade.svelte";
+import Relatorio from "./paginas/Relatorio.svelte";
 import Sobre from "./paginas/Sobre.svelte";
 import Tema from "./paginas/Tema.svelte";
 
-/** @type {Record<string, {titulo: string, descricao: string, conteudo: import("svelte").Component, dados?: object, script?: "cliente" | "video"}>} */
+const { relatorio } = exemplo;
+// O motor é a fonte das notas. O site só refaz a conta para simular correções.
+for (const c of relatorio.categorias) {
+  if (pontuar(relatorio.verificacoes, c.id) !== c.nota) throw new Error(`A nota de ${c.nome} no site difere da do motor.`);
+}
+/** Arquivos para baixar, pelo endereço em que ficam. */
+export const arquivos = Object.fromEntries(Object.entries(exemplo.arquivos).map(([tipo, texto]) => [`/exemplo/${relatorio.arquivo}.${tipo}`, texto]));
+const enderecos = Object.fromEntries([...Object.keys(exemplo.arquivos), "pdf"].map((tipo) => [tipo, `/exemplo/${relatorio.arquivo}.${tipo}`]));
+
+/** @type {Record<string, {titulo: string, descricao: string, conteudo: import("svelte").Component, dados?: object, script?: "cliente" | "video" | "relatorio"}>} */
 export const rotas = {
   "/": {
     titulo: "Bem-te-UI: avalie sua interface de graça",
@@ -21,7 +33,13 @@ export const rotas = {
     descricao: "O que é o Bem-te-UI, de onde ele veio e onde encontrar o código, as referências e a base de conhecimento.",
     conteudo: Sobre,
   },
-  "/relatorio/": emObras("Relatório", "Aqui vai ficar o resultado da avaliação, com o que pode melhorar e como ajustar."),
+  "/relatorio/": {
+    titulo: "Relatório de exemplo · Bem-te-UI",
+    descricao: "Um relatório de exemplo do Bem-te-UI: notas por categoria, o que pode melhorar, como corrigir e o plano de testes.",
+    conteudo: Relatorio,
+    dados: { dados: { relatorio, arquivos: enderecos, exemplo: true } },
+    script: "relatorio",
+  },
   "/marca/": emObras("Marca", "Aqui você vai poder comparar a interface com a identidade da sua marca."),
   "/ia/": emObras("Análise por IA", "Aqui você vai poder complementar a avaliação com o modelo ou agente que preferir."),
   "/privacidade/": {
@@ -50,7 +68,7 @@ function emObras(nome, texto) {
 /**
  * Monta o HTML completo de uma página.
  * @param {string} caminho
- * @param {{cliente: string, video: string, css: string}} arquivos
+ * @param {{cliente: string, video: string, relatorio: string, css: string}} arquivos
  */
 export function montar(caminho, arquivos) {
   const rota = rotas[caminho];

@@ -35,6 +35,12 @@ var conceitosYAML []byte
 //go:embed criterios.yaml
 var criteriosYAML []byte
 
+//go:embed axe.yaml
+var axeYAML []byte
+
+// TextoAxe traz, em ordem, o problema, o que já funciona, a correção e o que foi medido.
+type TextoAxe [4]string
+
 // Conceito explica por que uma regra existe, como é medida e de onde vem o seu limite.
 type Conceito struct {
 	Conceito string `yaml:"conceito" json:"conceito"`
@@ -51,12 +57,13 @@ type Referencia struct {
 	URL   string `yaml:"url"`
 }
 
-// Regras, Conceitos, Criterios e Referencias são carregadas uma vez, do conteúdo embutido no binário.
+// Regras, Conceitos, Criterios, Referencias e Axe são carregadas uma vez, do conteúdo embutido no binário.
 var (
 	Regras      = ler[[]Regra](regrasYAML)
 	Conceitos   = ler[map[string]Conceito](conceitosYAML)
 	Criterios   = ler[map[string]Conceito](criteriosYAML)
 	Referencias = ler[map[string]Referencia](referenciasYAML)
+	Axe         = ler[map[string]TextoAxe](axeYAML)
 )
 
 // Explicar devolve a explicação da regra ou, se for do axe-core, a do primeiro critério da WCAG que ela cobre.

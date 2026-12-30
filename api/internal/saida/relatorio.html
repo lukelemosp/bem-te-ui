@@ -4,14 +4,16 @@
 <meta charset="utf-8">
 <title>Relatório de interface: {{.R.Titulo}}</title>
 <style>
+@font-face { font-family: Nunito; src: {{nunito}}; font-weight: 200 1000; }
+@font-face { font-family: "JetBrains Mono"; src: {{jetbrains}}; font-weight: 500; }
 @page { size: A4; margin: 16mm 15mm; }
 * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-body { margin: 0; font: 10.5pt/1.5 Nunito, "Segoe UI", "Noto Sans", sans-serif; color: #332C27; }
+body { margin: 0; font: 10.5pt/1.5 Nunito, sans-serif; color: #332C27; }
 h1 { font-size: 23pt; line-height: 1.2; margin: 0 0 4pt; }
 h2 { font-size: 15pt; margin: 22pt 0 8pt; break-after: avoid; }
 h3 { font-size: 11.5pt; margin: 0 0 4pt; break-after: avoid; }
 p, ul, ol { margin: 0 0 7pt; } ul, ol { padding-left: 16pt; }
-code { font: 8.5pt/1.4 "JetBrains Mono", Consolas, monospace; background: #F6F0E5; padding: 1pt 3pt; border-radius: 3pt; overflow-wrap: anywhere; }
+code { font: 500 8.5pt/1.4 "JetBrains Mono", monospace; background: #F6F0E5; padding: 1pt 3pt; border-radius: 3pt; overflow-wrap: anywhere; }
 a { color: #1B5F55; } .sec { color: #655B52; } .peq { font-size: 9pt; }
 .notas { display: flex; gap: 9pt; margin: 14pt 0; }
 .notas > div { flex: 1; background: #F1E9DC; border-radius: 10pt; padding: 10pt 12pt; }
@@ -20,8 +22,9 @@ a { color: #1B5F55; } .sec { color: #655B52; } .peq { font-size: 9pt; }
 .telas { display: flex; gap: 9pt; align-items: flex-start; } .telas figure { margin: 0; flex: 1; } .telas figure.m { flex: .3; }
 .telas img { width: 100%; border: 1px solid #E8DDCD; border-radius: 6pt; display: block; }
 .achado { border: 1px solid #E8DDCD; border-radius: 10pt; padding: 10pt 12pt; margin-bottom: 9pt; }
-.selo { display: inline-block; border-radius: 9pt; padding: 1pt 8pt; font-size: 8.5pt; font-weight: 700; margin-bottom: 4pt; }
+.selo { display: block; width: fit-content; break-after: avoid; border-radius: 9pt; padding: 1pt 8pt; font-size: 8.5pt; font-weight: 700; margin-bottom: 4pt; }
 .s1 { color: #5A524A; background: #EDE6DB; } .s2 { color: #73540A; background: #FBEFC9; } .s3 { color: #94431A; background: #FBE3D2; } .s4 { color: #96303A; background: #F9DEDD; }
+.achado > p { break-inside: avoid; break-after: avoid; }
 .oc li { margin-bottom: 4pt; break-inside: avoid; }
 table { border-collapse: collapse; width: 100%; margin-bottom: 9pt; } th, td { text-align: left; padding: 4pt 6pt; border-bottom: 1px solid #E8DDCD; }
 .agente { border-style: dashed; }

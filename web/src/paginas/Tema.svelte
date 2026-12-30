@@ -1,12 +1,12 @@
 <script>
   import Externo from "../Externo.svelte";
-  import Icone from "../Icone.svelte";
+  import ResumoTema from "../conhecimento/ResumoTema.svelte";
+  import TabelaTema from "../conhecimento/TabelaTema.svelte";
+  import VideoTema from "../conhecimento/VideoTema.svelte";
   import { fonte } from "../conhecimento/temas.js";
 
   /** @type {{tema: import("../conhecimento/temas.js").Tema}} */
   let { tema } = $props();
-
-  const rotulos = /** @type {const} */ ([["olho", "O que avalia"], ["livro", "Em que se baseia"], ["regua", "Como sai a nota"], ["pessoa", "O que fica com as pessoas"]]);
 </script>
 
 <div class="titulo">
@@ -18,22 +18,10 @@
 {#if tema.aviso}<p class="aviso">{tema.aviso}</p>{/if}
 
 <div class="video-e-resumo">
-  {#if tema.duracao}
-    <div class="video">
-      <!-- Sem o JavaScript, os controles do navegador continuam aqui. -->
-      <video src="/videos/{tema.id}.mp4" poster="/videos/{tema.id}.webp" width="1280" height="720" preload="none" controls playsinline aria-label="Vídeo sobre {tema.nome}, sem narração. O texto desta página traz o mesmo conteúdo.">
-        <track kind="captions" src="/videos/legendas.vtt" srclang="pt-BR" label="Português" />
-      </video>
-      <button class="botao assistir" type="button" hidden><Icone nome="tocar" tamanho={22} />Assistir, {tema.duracao}</button>
-    </div>
-  {:else}
-    <div class="video"><img src="/videos/{tema.id}.webp" alt="" width="1280" height="720" /></div>
-  {/if}
+  <VideoTema {tema} />
   <section class="painel" aria-labelledby="resumo">
     <h2 id="resumo">Em resumo</h2>
-    <ul class="resumo">
-      {#each rotulos as [icone, nome], i}<li><Icone nome={icone} /><div><strong>{nome}</strong><p>{tema.emResumo[i]}</p></div></li>{/each}
-    </ul>
+    <ResumoTema {tema} />
   </section>
 </div>
 
@@ -46,20 +34,7 @@
 
 <section aria-labelledby="tabela">
   <h2 id="tabela">{tema.tabela.titulo}</h2>
-  <!-- Os papéis mantêm a tabela para leitores de tela quando o CSS a empilha no celular. -->
-  <table class="tabela regras" role="table" aria-labelledby="tabela">
-    <thead role="rowgroup"><tr role="row">{#each tema.tabela.colunas as coluna}<th role="columnheader">{coluna}</th>{/each}</tr></thead>
-    <tbody role="rowgroup">
-      {#each tema.tabela.linhas as [nome, texto, origem, fim]}
-        <tr role="row">
-          <th role="rowheader" scope="row">{nome}</th>
-          <td role="cell">{texto}</td>
-          <td role="cell"><strong class="etiqueta">{#if tema.tabela.prefixos[0]}<span class="so-estreito">{tema.tabela.prefixos[0]}{" "}</span>{/if}{origem}</strong></td>
-          <td role="cell">{#if tema.tabela.prefixos[1]}<span class="so-estreito">{tema.tabela.prefixos[1]}{" "}</span>{/if}{fim}</td>
-        </tr>
-      {/each}
-    </tbody>
-  </table>
+  <TabelaTema tabela={tema.tabela} titulo="tabela" />
 </section>
 
 <div class="dupla">

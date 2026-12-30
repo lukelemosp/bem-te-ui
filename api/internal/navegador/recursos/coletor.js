@@ -38,9 +38,10 @@
     return partes.join(" > ").slice(0, 300);
   };
 
+  const encurtar = (s) => { const t = texto(s, 81); return t.length > 80 ? `${t.replace(/\s*\S*$/, "") || t.slice(0, 79)}…` : t; };
   const falha = (el, medido, esperado) => ({
     seletor: el ? seletor(el) : "html",
-    trecho: el ? texto(el.innerText || el.getAttribute("aria-label") || el.getAttribute("name") || el.localName, 80) : "",
+    trecho: el ? encurtar(el.innerText || el.getAttribute("aria-label") || el.getAttribute("name") || el.localName) : "",
     medido: String(medido).slice(0, 200),
     esperado,
   });

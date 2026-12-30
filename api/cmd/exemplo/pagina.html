@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Criar conta | Loja Exemplo</title>
+<style>
+/* Página fictícia, com problemas de propósito, usada no relatório de exemplo do site. */
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 Arial, sans-serif; color: #2b2b2b; background: #fff; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 16px 24px; border-bottom: 1px solid #ddd; }
+header nav { display: flex; gap: 16px; }
+a { color: #0b57d0; }
+.redes { display: flex; gap: 2px; margin-left: auto; }
+.redes a { display: block; width: 18px; height: 18px; border-radius: 4px; background: #0b57d0; }
+main { max-width: 1240px; margin: 0 auto; padding: 24px; }
+.apoio { color: #a3a3a3; }
+.entrega p { max-width: 1100px; line-height: 1.2; }
+form { display: grid; gap: 12px; max-width: 420px; }
+input { height: 44px; padding: 0 12px; border: 1px solid #767676; font: inherit; }
+.enviar { padding: 12px 20px; background: #0b57d0; color: #fff; text-align: center; cursor: pointer; }
+.nota { font-size: 10px; }
+footer { padding: 24px; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<header>
+  <strong>Loja Exemplo</strong>
+  <nav aria-label="Principal"><a href="/produtos">Produtos</a><a href="/ofertas">Ofertas</a><a href="/conta">Criar conta</a></nav>
+  <div class="redes"><a href="/foto"></a><a href="/video"></a></div>
+</header>
+<main>
+  <h1>Crie sua conta</h1>
+  <p class="apoio">Leva menos de um minuto.</p>
+  <form id="cadastro">
+    <input type="text" name="nome" placeholder="Nome">
+    <input type="text" name="email" placeholder="E-mail">
+    <input type="password" name="senha" placeholder="Senha">
+    <p class="apoio">Use pelo menos oito caracteres.</p>
+    <div class="enviar" onclick="void 0">Criar conta</div>
+  </form>
+  <section class="entrega">
+    <h2>Entrega</h2>
+    <p>O prazo de entrega começa a contar no dia útil seguinte ao da confirmação do pagamento e varia conforme a cidade, o tamanho da caixa e a forma de envio escolhida no fim da compra. Se o pedido tiver produtos de vendedores diferentes, cada um pode chegar em um dia, com um código de acompanhamento próprio, enviado para o endereço de e-mail informado no cadastro.</p>
+    <p><a href="/prazos">Saiba mais</a></p>
+  </section>
+  <section>
+    <h2>Trocas</h2>
+    <p>A primeira troca é grátis em até 30 dias. <a href="/trocas">Saiba mais</a></p>
+    <p class="nota">Consulte as condições para produtos em promoção.</p>
+  </section>
+</main>
+<footer><p class="apoio">Loja Exemplo. Página fictícia.</p></footer>
+</body>
+</html>

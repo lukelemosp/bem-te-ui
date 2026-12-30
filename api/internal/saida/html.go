@@ -2,6 +2,7 @@ package saida
 
 import (
 	_ "embed"
+	"encoding/base64"
 	"html/template"
 	"strings"
 	"time"
@@ -12,8 +13,22 @@ import (
 //go:embed relatorio.html
 var paginaHTML string
 
+// As fontes vão dentro do HTML, para o PDF sair igual em qualquer máquina.
+//
+//go:embed fontes/nunito.woff2
+var nunito []byte
+
+//go:embed fontes/jetbrains-mono.woff2
+var jetbrains []byte
+
+func fonte(b []byte) func() template.CSS {
+	css := template.CSS(`url("data:font/woff2;base64,` + base64.StdEncoding.EncodeToString(b) + `") format("woff2")`)
+	return func() template.CSS { return css }
+}
+
 var pagina = template.Must(template.New("relatorio").Funcs(template.FuncMap{
 	"nota":   nota,
+	"nunito": fonte(nunito), "jetbrains": fonte(jetbrains),
 	"efeito": Efeito,
 	"par":    par, "dia": dia, "grupos": grupos,
 	"notaComparacao": func() string { return notaComparacao },

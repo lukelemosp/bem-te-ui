@@ -38,6 +38,9 @@ func TestPaginas(t *testing.T) {
 		}
 		rel := avaliacao.Montar(srv.URL+"/"+nome, r, time.Now())
 		for _, v := range rel.Verificacoes {
+			if v.Situacao == modelo.Reprovada && (v.Explicacao == nil || len(v.Explicacao.Fontes) == 0) {
+				t.Errorf("%s reprovou sem explicação ou sem fonte", v.ID)
+			}
 			if _, ok := catalogo.Explicar(v.ID, v.Cobre); !ok {
 				t.Errorf("%s (%s) não tem explicação", v.ID, v.Criterio)
 			}
@@ -111,6 +114,10 @@ func TestPaginas(t *testing.T) {
 		pdf, err := nav.PDF(h)
 		if err != nil || !bytes.HasPrefix(pdf, []byte("%PDF")) {
 			t.Errorf("PDF inválido: %v", err)
+		}
+		// A Nunito é variável e entra como Type3, sem nome. Qualquer outra fonte com nome veio do sistema.
+		if !bytes.Contains(pdf, []byte("/Type3")) || !bytes.Contains(pdf, []byte("+JetBrainsMono")) {
+			t.Error("o PDF saiu sem as fontes embarcadas")
 		}
 	})
 

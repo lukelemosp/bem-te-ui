@@ -1,6 +1,10 @@
 package catalogo
 
-import "testing"
+import (
+	"os"
+	"regexp"
+	"testing"
+)
 
 func TestCatalogoCompleto(t *testing.T) {
 	vistos := map[string]bool{}
@@ -53,5 +57,32 @@ func TestTodaRegraTemExplicacao(t *testing.T) {
 	}
 	if len(Conceitos) != len(Regras) {
 		t.Errorf("há %d explicações para %d regras", len(Conceitos), len(Regras))
+	}
+}
+
+// Toda regra do axe-core usada pelo motor precisa de um texto nosso.
+func TestTextosDoAxe(t *testing.T) {
+	js, err := os.ReadFile("../navegador/recursos/axe/axe.min.js")
+	if err != nil {
+		t.Fatal(err)
+	}
+	usadas := map[string]bool{}
+	for _, m := range regexp.MustCompile(`id:"([a-z0-9-]+)"[^{}]{0,400}?tags:\[([^\]]*)\]`).FindAllStringSubmatch(string(js), -1) {
+		if regexp.MustCompile(`"wcag2[12]?aa?"`).MatchString(m[2]) && !regexp.MustCompile(`experimental|deprecated`).MatchString(m[2]) {
+			usadas[m[1]] = true
+			for i, s := range Axe[m[1]] {
+				if s == "" {
+					t.Errorf("%s sem o texto %d", m[1], i)
+				}
+			}
+		}
+	}
+	if len(usadas) < 50 {
+		t.Fatalf("só %d regras encontradas no axe-core", len(usadas))
+	}
+	for id := range Axe {
+		if !usadas[id] {
+			t.Errorf("%s não é usada", id)
+		}
 	}
 }

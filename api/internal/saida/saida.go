@@ -209,6 +209,29 @@ func doAgente(p func(string, ...any), r *modelo.Relatorio) {
 	}
 }
 
+func testes(p func(string, ...any), r *modelo.Relatorio) {
+	for _, t := range r.Testes {
+		p("### %s: %s\n\n- **Como:** %s\n- **Critério:** %s\n- **Por quê:** %s\n- **Passos:**", t.ID, t.Titulo, comoNome[t.Como], t.Criterio, t.Motivo)
+		for i, s := range t.Passos {
+			p("  %d. %s", i+1, s)
+		}
+		p("- **Esperado:** %s", t.Esperado)
+		if t.Desativado {
+			p("- **Atenção:** o teste automatizado vem desativado porque envia dados. Ative-o só em um ambiente de testes.")
+		}
+		p("")
+	}
+}
+
+// PlanoDeTestes gera só o plano de testes, em Markdown.
+func PlanoDeTestes(r *modelo.Relatorio) string {
+	var b strings.Builder
+	p := func(f string, a ...any) { fmt.Fprintf(&b, f+"\n", a...) }
+	p("# Plano de testes\n\nPágina: %s, em %s\n\nO que a avaliação automática não conclui.\n", cod(r.Titulo), cod(r.Alvo))
+	testes(p, r)
+	return b.String()
+}
+
 // Markdown gera o relatório para pessoas e agentes.
 func Markdown(r *modelo.Relatorio) string {
 	var b strings.Builder
@@ -288,17 +311,7 @@ func Markdown(r *modelo.Relatorio) string {
 	doAgente(p, r)
 
 	p("\n## Plano de testes\n\nO que a avaliação automática não conclui.\n")
-	for _, t := range r.Testes {
-		p("### %s: %s\n\n- **Como:** %s\n- **Critério:** %s\n- **Por quê:** %s\n- **Passos:**", t.ID, t.Titulo, comoNome[t.Como], t.Criterio, t.Motivo)
-		for i, s := range t.Passos {
-			p("  %d. %s", i+1, s)
-		}
-		p("- **Esperado:** %s", t.Esperado)
-		if t.Desativado {
-			p("- **Atenção:** o teste automatizado vem desativado porque envia dados. Ative-o só em um ambiente de testes.")
-		}
-		p("")
-	}
+	testes(p, r)
 
 	p("## Limites desta avaliação\n")
 	for _, l := range Limites {

@@ -39,9 +39,27 @@ func Montar(alvo string, r *navegador.Resultado, agora time.Time) *modelo.Relato
 	}
 	rel.Verificacoes = append(proprias(r.Coletas), doAxe(r.Coletas)...)
 	ordenar(rel.Verificacoes)
+	explicar(rel.Verificacoes)
 	rel.Categorias = resumir(rel.Verificacoes)
 	rel.Testes = planejar(inv, rel.Verificacoes)
 	return rel
+}
+
+// explicar junta a cada achado o que o catálogo diz sobre a regra.
+func explicar(vs []modelo.Verificacao) {
+	for i := range vs {
+		v := &vs[i]
+		c, ok := catalogo.Explicar(v.ID, v.Cobre)
+		if v.Situacao != modelo.Reprovada || !ok {
+			continue
+		}
+		v.Explicacao = &modelo.Explicacao{Conceito: c.Conceito, Base: c.Base, Porque: c.Porque, Medida: c.Medida, Limite: c.Limite, Ressalva: c.Ressalva}
+		for _, id := range v.Referencias {
+			if x, ok := catalogo.Referencias[id]; ok {
+				v.Explicacao.Fontes = append(v.Explicacao.Fontes, modelo.Fonte{Texto: x.Texto, URL: x.URL})
+			}
+		}
+	}
 }
 
 // SemCredencial remove usuário, senha e fragmento do endereço exibido no relatório.
@@ -160,6 +178,12 @@ func doAxe(cs []navegador.Coleta) []modelo.Verificacao {
 				s.maior = max(s.maior, g.Quantos)
 				for _, n := range g.Nos {
 					o := modelo.Ocorrencia{Seletor: n.Alvo, Trecho: n.HTML, Medido: n.Resumo, Tela: c.Tela.Nome}
+					if t, ok := catalogo.Axe[g.ID]; ok {
+						o.Medido = t[3]
+					}
+					if p := tamanhoAlvo.FindStringSubmatch(n.Resumo); g.ID == "target-size" && p != nil {
+						o.Medido, o.Esperado = p[1]+" × "+p[2]+" px", "24 × 24 px ou mais espaço ao redor"
+					}
 					if p := strings.Split(n.Dados, "|"); len(p) == 4 {
 						o.Medido = fmt.Sprintf("contraste de %s:1 (%s sobre %s)", strings.Replace(p[0], ".", ",", 1), p[2], p[3])
 						o.Esperado = "pelo menos " + strings.Replace(p[1], ".", ",", 1)
@@ -177,10 +201,14 @@ func doAxe(cs []navegador.Coleta) []modelo.Verificacao {
 			sev = modelo.Grande
 		}
 		crit, cobre := criterios(g.Tags)
+		t, ok := catalogo.Axe[id]
+		if !ok { // regra nova do axe-core, ainda sem texto nosso
+			t = catalogo.TextoAxe{g.Titulo, g.Titulo, g.Descr}
+		}
 		v := modelo.Verificacao{
-			ID: "A11Y-" + id, Categoria: "acessibilidade", Titulo: g.Titulo, Positivo: g.Titulo, Severidade: sev,
-			Criterio: crit, Cobre: cobre, Referencias: []string{"wcag22"}, Correcao: g.Descr,
-			Aceite:    "A regra " + id + " do axe-core não aponta nenhum elemento.",
+			ID: "A11Y-" + id, Categoria: "acessibilidade", Titulo: t[0], Positivo: t[1], Severidade: sev,
+			Criterio: crit, Cobre: cobre, Referencias: []string{"wcag22"}, Correcao: t[2],
+			Aceite:    strings.TrimSuffix(t[1], ".") + ".",
 			ObtidoPor: modelo.Medido,
 		}
 		somas[id].aplicar(&v)
@@ -188,6 +216,9 @@ func doAxe(cs []navegador.Coleta) []modelo.Verificacao {
 	}
 	return vs
 }
+
+// O axe-core informa o tamanho do alvo só na mensagem.
+var tamanhoAlvo = regexp.MustCompile(`(\d+)px by (\d+)px`)
 
 var tagCriterio = regexp.MustCompile(`^wcag(\d)(\d)(\d+)$`)
 

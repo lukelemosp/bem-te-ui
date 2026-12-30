@@ -2,7 +2,7 @@
 
 Avaliador de interface humano-computador: ferramenta open source e gratuita para avaliar interfaces de software com base em Interação Humano-Computador (IHC). Você informa um link ou envia arquivos e recebe um relatório em Markdown e PDF, pronto para ser lido por pessoas e por agentes que farão as correções.
 
-> **Em desenvolvimento.** O site está em construção: as páginas "Avaliar" e "Sobre" existem, mas o formulário ainda não faz a avaliação. A linha de comando já avalia páginas por endereço.
+> **Em desenvolvimento.** O site está em construção: a base de conhecimento e um relatório de exemplo já existem, mas o formulário ainda não faz a avaliação. A linha de comando já avalia páginas por endereço.
 
 ## Princípios
 
@@ -40,6 +40,8 @@ npm run dev
 
 `npm run build` gera as páginas prontas em `web/dist`, e `npm run preview` as serve.
 
+O relatório de exemplo vem de uma página fictícia avaliada pelo motor. Para gerar de novo, rode `go run ./cmd/exemplo ../web/exemplo` em `api`.
+
 ## O que está previsto
 
 - **Entradas:** link de site, ZIP de site estático, repositório público do GitHub, capturas de tela e arquivos do Figma. Plataformas com login podem ser avaliadas com um usuário de teste só de leitura.
@@ -61,4 +63,4 @@ Svelte 5 no front-end e Go no motor de avaliação.
 
 ## Licença
 
-[MIT](LICENSE). O [axe-core](https://github.com/dequelabs/axe-core), incluído no motor, usa a licença MPL 2.0. A fonte Nunito usa a SIL Open Font License. Os materiais citados pertencem aos seus autores.
+[MIT](LICENSE). O [axe-core](https://github.com/dequelabs/axe-core), incluído no motor, usa a licença MPL 2.0. As fontes Nunito e JetBrains Mono usam a SIL Open Font License. Os materiais citados pertencem aos seus autores.

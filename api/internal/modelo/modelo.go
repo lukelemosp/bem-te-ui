@@ -40,6 +40,23 @@ type Ocorrencia struct {
 	Tela     string `json:"tela"`
 }
 
+// Fonte é uma referência com endereço.
+type Fonte struct {
+	Texto string `json:"texto"`
+	URL   string `json:"url"`
+}
+
+// Explicacao diz por que um achado importa e de onde vem o limite usado.
+type Explicacao struct {
+	Conceito string  `json:"conceito"`
+	Base     string  `json:"base"` // norma, estudo ou projeto
+	Porque   string  `json:"porque"`
+	Medida   string  `json:"medida"`
+	Limite   string  `json:"limite"`
+	Ressalva string  `json:"ressalva"`
+	Fontes   []Fonte `json:"fontes"`
+}
+
 // Verificacao é o resultado de uma regra, somando todas as telas avaliadas.
 type Verificacao struct {
 	ID          string       `json:"id"`
@@ -55,6 +72,7 @@ type Verificacao struct {
 	ObtidoPor   string       `json:"obtidoPor"`
 	Total       int          `json:"total"`
 	Ocorrencias []Ocorrencia `json:"ocorrencias,omitempty"`
+	Explicacao  *Explicacao  `json:"explicacao,omitempty"` // só nos achados
 	Cobre       []string     `json:"-"`
 }
 
