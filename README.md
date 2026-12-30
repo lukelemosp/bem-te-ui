@@ -39,7 +39,9 @@ A página é aberta em desktop, celular e tema escuro. O avaliador só observa: 
 
 ## Referências
 
-Avaliação heurística, engenharia semiótica, percurso cognitivo, ergonomia e WCAG. Entre as leituras de apoio estão as [notas de aula de IHC](https://github.com/lesandrop/site/tree/master/teaching/IHC) de Lesandro Ponciano.
+Avaliação heurística, engenharia semiótica, percurso cognitivo, ergonomia e WCAG.
+
+> *Este pássaro aprendeu a olhar com os livros. O gosto por olhar veio antes, nas aulas do Prof. Dr. [Lesandro Ponciano](https://lesandrop.github.io/site/teaching/IHC/index.html), no curso de Sistemas de Informação da PUC Minas.*
 
 ## Stack
 
