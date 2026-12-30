@@ -16,16 +16,6 @@ Parameters:
   FirewallArn:
     Type: String
     Description: Valor de FirewallArn da pilha criada com firewall.yml em us-east-1
-  DominioRedirecionado:
-    Type: String
-    Default: ''
-    Description: Opcional. Outro endereco que leva ao principal
-  ZonaRedirecionadaId:
-    Type: String
-    Default: ''
-
-Conditions:
-  Redireciona: !Not [!Equals [!Ref DominioRedirecionado, '']]
 
 Resources:
   # Sem versionamento: o conteúdo é gerado a partir do Git e pode ser publicado de novo.
@@ -63,6 +53,7 @@ Resources:
         SigningProtocol: sigv4
 
   # Leva qualquer outro endereço ao domínio principal, mantendo o caminho e os parâmetros.
+  # Também atende a distribuição de redirecionamento.yml.
   Redirecionamento:
     Type: AWS::CloudFront::Function
     Properties:
@@ -98,7 +89,6 @@ Resources:
         WebACLId: !Ref FirewallArn
         Aliases:
           - !Ref Dominio
-          - !If [Redireciona, !Ref DominioRedirecionado, !Ref AWS::NoValue]
         DefaultRootObject: index.html
         HttpVersion: http2and3
         IPV6Enabled: true
@@ -176,28 +166,6 @@ Resources:
         DNSName: !GetAtt Distribuicao.DomainName
         HostedZoneId: Z2FDTNDATAQYW2
 
-  RegistroRedirecionadoIPv4:
-    Type: AWS::Route53::RecordSet
-    Condition: Redireciona
-    Properties:
-      HostedZoneId: !Ref ZonaRedirecionadaId
-      Name: !Ref DominioRedirecionado
-      Type: A
-      AliasTarget:
-        DNSName: !GetAtt Distribuicao.DomainName
-        HostedZoneId: Z2FDTNDATAQYW2
-
-  RegistroRedirecionadoIPv6:
-    Type: AWS::Route53::RecordSet
-    Condition: Redireciona
-    Properties:
-      HostedZoneId: !Ref ZonaRedirecionadaId
-      Name: !Ref DominioRedirecionado
-      Type: AAAA
-      AliasTarget:
-        DNSName: !GetAtt Distribuicao.DomainName
-        HostedZoneId: Z2FDTNDATAQYW2
-
 Outputs:
   BucketNome:
     Value: !Ref Bucket
@@ -205,3 +173,5 @@ Outputs:
     Value: !Ref Distribuicao
   Url:
     Value: !Sub 'https://${Dominio}'
+  FuncaoArn:
+    Value: !GetAtt Redirecionamento.FunctionMetadata.FunctionARN

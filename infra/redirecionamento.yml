@@ -1,0 +1,71 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Bem-te-UI - outro endereco que leva ao principal
+
+# Distribuição separada porque o plano Free não aceita domínios de raízes diferentes na mesma distribuição.
+# Esta fica fora do plano: é gratuita dentro da cota permanente do CloudFront e cobra o que passar dela.
+
+Parameters:
+  Dominio:
+    Type: String
+  DominioRedirecionado:
+    Type: String
+  ZonaRedirecionadaId:
+    Type: AWS::Route53::HostedZone::Id
+  CertificadoArn:
+    Type: String
+    Description: Certificado em us-east-1 que cobre o endereco redirecionado
+  FuncaoArn:
+    Type: String
+    Description: Valor de FuncaoArn da pilha criada com site.yml
+
+Resources:
+  Distribuicao:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Comment: !Sub '${DominioRedirecionado} leva a ${Dominio}'
+        Enabled: true
+        Aliases: [!Ref DominioRedirecionado]
+        HttpVersion: http2and3
+        IPV6Enabled: true
+        PriceClass: PriceClass_100
+        # A função responde antes da origem, que só existe porque o CloudFront exige uma.
+        Origins:
+          - Id: principal
+            DomainName: !Ref Dominio
+            CustomOriginConfig:
+              OriginProtocolPolicy: https-only
+              OriginSSLProtocols: [TLSv1.2]
+        DefaultCacheBehavior:
+          TargetOriginId: principal
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD]
+          CachedMethods: [GET, HEAD]
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad # Managed-CachingDisabled
+          FunctionAssociations:
+            - EventType: viewer-request
+              FunctionARN: !Ref FuncaoArn
+        ViewerCertificate:
+          AcmCertificateArn: !Ref CertificadoArn
+          SslSupportMethod: sni-only
+          MinimumProtocolVersion: TLSv1.2_2021
+
+  RegistroIPv4:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref ZonaRedirecionadaId
+      Name: !Ref DominioRedirecionado
+      Type: A
+      AliasTarget:
+        DNSName: !GetAtt Distribuicao.DomainName
+        HostedZoneId: Z2FDTNDATAQYW2   # zona fixa de todas as distribuições do CloudFront
+
+  RegistroIPv6:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref ZonaRedirecionadaId
+      Name: !Ref DominioRedirecionado
+      Type: AAAA
+      AliasTarget:
+        DNSName: !GetAtt Distribuicao.DomainName
+        HostedZoneId: Z2FDTNDATAQYW2

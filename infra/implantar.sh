@@ -29,8 +29,13 @@ implantar us-east-1 "$CERTIFICADO" certificado.yml "${DOMINIOS[@]}"
 implantar us-east-1 bem-te-ui-firewall firewall.yml
 CERTIFICADO_ARN="$(saida us-east-1 "$CERTIFICADO" CertificadoArn)"
 FIREWALL_ARN="$(saida us-east-1 bem-te-ui-firewall FirewallArn)"
-implantar "$REGIAO" bem-te-ui-site site.yml "${DOMINIOS[@]}" \
+implantar "$REGIAO" bem-te-ui-site site.yml "Dominio=$DOMINIO" "ZonaId=$ZONA_ID" \
   "CertificadoArn=$CERTIFICADO_ARN" "FirewallArn=$FIREWALL_ARN"
+if [ -n "${DOMINIO_REDIRECIONADO:-}" ]; then
+  implantar "$REGIAO" bem-te-ui-redirecionamento redirecionamento.yml "Dominio=$DOMINIO" \
+    "DominioRedirecionado=$DOMINIO_REDIRECIONADO" "ZonaRedirecionadaId=${ZONA_REDIRECIONADA_ID:?informe ZONA_REDIRECIONADA_ID}" \
+    "CertificadoArn=$CERTIFICADO_ARN" "FuncaoArn=$(saida "$REGIAO" bem-te-ui-site FuncaoArn)"
+fi
 
 # Plano Free do CloudFront: sem cobrança de excedente. O CloudFormation não assina planos.
 CONTA="$(aws sts get-caller-identity --query Account --output text | tr -d '\r')"
