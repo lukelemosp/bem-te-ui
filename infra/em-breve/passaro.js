@@ -36,7 +36,7 @@ export function quadro(t) {
 }
 
 if (typeof document !== "undefined") {
-  const cena = document.querySelector("#cena"), repetir = document.querySelector("#repetir"), pausar = document.querySelector("#pausar");
+  const cena = document.querySelector("#cena"), pausar = document.querySelector("#pausar");
   let pedido = 0, espera = 0, pausado = false;
   const parar = () => { cancelAnimationFrame(pedido); clearTimeout(espera); };
   const animar = (dur, desenha, fim) => {
@@ -62,12 +62,11 @@ if (typeof document !== "undefined") {
     pausar.classList.toggle("parado", p);
   };
   const pousar = () => { parar(); mostrar(false); animar(FIM, (t) => { cena.innerHTML = quadro(t); }, vigiar); };
-  repetir.addEventListener("click", pousar);
   pausar.addEventListener("click", () => {
     if (pausado) { mostrar(false); vigiar(); return; }
     parar(); mostrar(true); cena.innerHTML = quadro(FIM);
   });
-  repetir.hidden = pausar.hidden = false;
-  // Quem pede menos movimento vê o pássaro parado e só anima se quiser.
+  pausar.hidden = false;
+  // Quem pede menos movimento vê o pássaro parado e só o faz piscar se quiser.
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) mostrar(true); else pousar();
 }
