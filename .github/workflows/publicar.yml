@@ -1,0 +1,48 @@
+name: Publicar o site
+
+on:
+  push:
+    branches: [main]
+    paths: [infra/em-breve/**, .github/workflows/publicar.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # Sem "environment": ele mudaria a identidade que a AWS confere.
+    permissions:
+      contents: read
+      id-token: write # credencial temporária da AWS
+    env:
+      PASTA: infra/em-breve
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_PAPEL_ARN }}
+          aws-region: us-east-2
+      - name: Enviar os arquivos
+        env:
+          BUCKET: ${{ vars.AWS_BUCKET }}
+        run: |
+          test -f "$PASTA/index.html"
+          aws s3 sync "$PASTA" "s3://$BUCKET" --delete --cache-control "public, max-age=300" --no-progress
+      - name: Limpar o cache
+        env:
+          DISTRIBUICAO: ${{ vars.AWS_DISTRIBUICAO_ID }}
+        run: |
+          id="$(aws cloudfront create-invalidation --distribution-id "$DISTRIBUICAO" --paths '/*' --query Invalidation.Id --output text)"
+          aws cloudfront wait invalidation-completed --distribution-id "$DISTRIBUICAO" --id "$id"
+      - name: Conferir o que está no ar
+        run: curl -fsS --retry 3 https://bemteui.com.br/ | cmp - "$PASTA/index.html"

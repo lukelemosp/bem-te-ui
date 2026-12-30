@@ -1,0 +1,54 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Bem-te-UI - permissao para o GitHub Actions publicar o site
+
+# O GitHub recebe uma credencial temporária a cada publicação (OIDC). Não há chave guardada.
+# A permissão se limita a trocar os arquivos do site e limpar o cache: não altera a infraestrutura.
+
+Parameters:
+  Repositorio:
+    Type: String
+    Default: lukelemosp@58124914/bem-te-ui@1517457117
+    Description: Formato imutavel do GitHub, dono@id/repositorio@id
+  ProvedorArn:
+    Type: String
+    Description: Provedor OIDC token.actions.githubusercontent.com que ja existe na conta
+  BucketNome:
+    Type: String
+  DistribuicaoId:
+    Type: String
+
+Resources:
+  Papel:
+    Type: AWS::IAM::Role
+    Properties:
+      Description: Publica o site do Bem-te-UI a partir da branch main
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !Ref ProvedorArn
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !Sub 'repo:${Repositorio}:ref:refs/heads/main'
+      Policies:
+        - PolicyName: publicar
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !Sub 'arn:${AWS::Partition}:s3:::${BucketNome}'
+              - Effect: Allow
+                Action: [s3:PutObject, s3:DeleteObject]
+                Resource: !Sub 'arn:${AWS::Partition}:s3:::${BucketNome}/*'
+              - Effect: Allow
+                Action: [cloudfront:CreateInvalidation, cloudfront:GetInvalidation]
+                Resource: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${DistribuicaoId}'
+
+Outputs:
+  PapelArn:
+    Value: !GetAtt Papel.Arn
