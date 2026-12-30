@@ -25,3 +25,22 @@ func TestCatalogoCompleto(t *testing.T) {
 		}
 	}
 }
+
+func TestTodaRegraTemExplicacao(t *testing.T) {
+	for _, r := range Regras {
+		c, ok := Conceitos[r.ID]
+		if !ok {
+			t.Errorf("%s não tem explicação", r.ID)
+			continue
+		}
+		if c.Conceito == "" || c.Porque == "" || c.Medida == "" || c.Limite == "" || c.Ressalva == "" {
+			t.Errorf("%s tem explicação incompleta", r.ID)
+		}
+		if c.Base != "norma" && c.Base != "estudo" && c.Base != "projeto" {
+			t.Errorf("%s tem base desconhecida: %q", r.ID, c.Base)
+		}
+	}
+	if len(Conceitos) != len(Regras) {
+		t.Errorf("há %d explicações para %d regras", len(Conceitos), len(Regras))
+	}
+}

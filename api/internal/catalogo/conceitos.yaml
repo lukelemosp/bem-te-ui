@@ -1,0 +1,143 @@
+# Explicação de cada regra, exibida no site.
+# base: norma (limite vem de uma norma), estudo (limite apoiado em pesquisa) ou projeto (limite escolhido por nós).
+# Toda explicação precisa dizer de onde vem o limite e o que a medida não garante.
+A11Y-teclado:
+  conceito: Operação por teclado
+  base: norma
+  porque: Quem não usa mouse navega com o teclado ou com recursos que se comportam como ele. Se um controle só responde ao clique, essa pessoa não consegue usá-lo.
+  medida: Procuramos elementos com comportamento de clique que não podem receber foco.
+  limite: A norma exige que toda função possa ser operada por teclado.
+  ressalva: Cliques tratados por um elemento externo podem não ser percebidos.
+A11Y-foco-visivel:
+  conceito: Foco visível
+  base: norma
+  porque: O foco é o cursor de quem usa teclado. Sem vê-lo, a pessoa não sabe onde está.
+  medida: Percorremos a página com Tab e comparamos a aparência de cada elemento antes e durante o foco.
+  limite: A norma exige um indicador visível.
+  ressalva: Detectamos se algo muda, não se a mudança é fácil de notar.
+A11Y-reflow:
+  conceito: Adaptação a telas estreitas
+  base: norma
+  porque: Quem amplia a página para enxergar melhor não deveria rolar para os lados a cada linha.
+  medida: Abrimos a página com 320 px de largura e verificamos se surge rolagem horizontal.
+  limite: Os 320 px vêm da norma e equivalem a uma tela de 1280 px com zoom de 400%.
+  ressalva: Se a página esconde o que sobra, uma pessoa precisa conferir se algo foi cortado.
+ERG-01:
+  conceito: Tamanho do alvo
+  base: norma
+  porque: Pela lei de Fitts, quanto menor e mais distante o alvo, mais tempo se leva para acertá-lo.
+  medida: Medimos a área tocável de cada controle na tela de celular.
+  limite: Os 44 px vêm do nível AAA da WCAG. Um estudo com polegar recomenda pouco mais de 9 mm, um alvo ainda maior.
+  ressalva: O nível AA da norma aceita 24 px. Usamos o valor mais confortável, e isso é uma escolha nossa.
+ERG-02:
+  conceito: Comprimento da linha
+  base: norma
+  porque: Em linhas muito longas, fica mais difícil encontrar o começo da linha seguinte.
+  medida: Estimamos quantos caracteres cabem em cada linha dos parágrafos.
+  limite: Os 80 caracteres vêm do nível AAA da WCAG.
+  ressalva: A pesquisa aponta o número de caracteres como a variável principal, mas não há consenso sobre um valor ideal.
+ERG-03:
+  conceito: Tamanho do texto
+  base: projeto
+  porque: Texto pequeno exige esforço, sobretudo de quem tem baixa visão ou lê no celular.
+  medida: Lemos o tamanho calculado de cada texto visível.
+  limite: A WCAG não define um tamanho mínimo. Os 12 px são uma escolha deste projeto.
+  ressalva: Fontes diferentes parecem maiores ou menores com o mesmo valor em pixels.
+ERG-04:
+  conceito: Entrelinha
+  base: norma
+  porque: O espaço entre linhas ajuda o olho a não pular nem repetir uma delas.
+  medida: Dividimos a altura da linha pelo tamanho da fonte em parágrafos com três linhas ou mais.
+  limite: O valor de 1,5 vem do nível AAA da WCAG.
+  ressalva: Textos curtos ficam de fora, porque o efeito aparece em blocos de leitura.
+ERG-05:
+  conceito: Alinhamento do texto
+  base: norma
+  porque: Texto justificado cria espaços irregulares entre as palavras, o que atrapalha algumas pessoas, como as com dislexia.
+  medida: Verificamos o alinhamento de cada bloco de texto.
+  limite: O nível AAA da WCAG pede texto sem justificação.
+  ressalva: A hifenização reduz o problema, mas não é considerada na medida.
+ERG-06:
+  conceito: Frases em maiúsculas
+  base: projeto
+  porque: Em maiúsculas, as palavras perdem a variação de altura, e a frase costuma soar como um grito.
+  medida: Procuramos textos com mais de 25 letras, todas maiúsculas.
+  limite: As 25 letras são uma escolha deste projeto, para não apontar siglas e rótulos curtos.
+  ressalva: Há estudos que mostram vantagem das maiúsculas em letras muito pequenas ou para baixa visão. Por isso, é só um detalhe.
+ERG-07:
+  conceito: Quantidade de opções
+  base: projeto
+  porque: Pela lei de Hick-Hyman, o tempo de decisão cresce com o número de opções. Uma boa ordem permite pular direto para a certa.
+  medida: Contamos as opções de cada lista e verificamos se há grupos ou ordem previsível.
+  limite: A lei descreve a tendência, não um máximo. As 15 opções são uma escolha deste projeto.
+  ressalva: Uma ordem que faz sentido no contexto, como do mais usado ao menos usado, pode não ser reconhecida.
+ERG-08:
+  conceito: Consistência tipográfica
+  base: projeto
+  porque: Quando a aparência é constante, uma diferença passa a ter significado. Muitas fontes enfraquecem esse sinal.
+  medida: Contamos as famílias tipográficas em uso.
+  limite: O critério de homogeneidade vem da ergonomia. O máximo de três famílias é uma escolha deste projeto.
+  ressalva: Um site de tipografia, por exemplo, pode ter bons motivos para passar do limite.
+ERG-09:
+  conceito: Proximidade
+  base: estudo
+  porque: A psicologia da Gestalt mostra que percebemos coisas próximas como um grupo. Um rótulo longe do seu campo parece pertencer a outro.
+  medida: Comparamos a distância do rótulo ao próprio campo com a distância ao campo anterior.
+  limite: Não há número fixo. O rótulo só precisa estar mais perto do campo certo.
+  ressalva: Bordas e cores também agrupam e não entram na conta.
+HEU-01:
+  conceito: Saber onde se está
+  base: estudo
+  porque: A primeira heurística de Nielsen pede que o sistema mostre seu estado. Em um site, isso inclui dizer em que página a pessoa está.
+  medida: Verificamos se o link da página atual está identificado na navegação.
+  limite: É uma pergunta de sim ou não.
+  ressalva: É um indício da heurística, não a avaliação completa dela.
+HEU-02:
+  conceito: Falar a língua das pessoas
+  base: estudo
+  porque: Textos como undefined são falhas do sistema expostas a quem não tem como entendê-las.
+  medida: Procuramos termos técnicos e textos provisórios conhecidos.
+  limite: É uma pergunta de sim ou não, sobre uma lista fixa de termos.
+  ressalva: Jargão da área e frases confusas só uma pessoa percebe.
+HEU-03:
+  conceito: Saída sempre à vista
+  base: estudo
+  porque: Quem abre algo por engano, ou é interrompido, precisa conseguir voltar.
+  medida: Verificamos se cada janela aberta ao carregar tem um botão que a fecha.
+  limite: É uma pergunta de sim ou não.
+  ressalva: Não clicamos no botão, então não garantimos que ele funciona.
+HEU-04:
+  conceito: Consistência dos títulos
+  base: projeto
+  porque: Títulos do mesmo nível com a mesma aparência mostram como a página se organiza.
+  medida: Comparamos os tamanhos dos títulos de cada nível.
+  limite: A heurística pede consistência. Aceitar até dois tamanhos é uma escolha deste projeto.
+  ressalva: Uma área de destaque pode variar de propósito.
+HEU-05:
+  conceito: Mesmo texto, mesmo destino
+  base: estudo
+  porque: Se dois links têm o mesmo nome, espera-se que levem ao mesmo lugar. Leitores de tela podem listar os links fora do contexto.
+  medida: Agrupamos os links pelo nome e comparamos os endereços.
+  limite: É uma comparação exata.
+  ressalva: O texto ao redor pode deixar a diferença clara para quem enxerga a página.
+HEU-06:
+  conceito: Prevenção de erros
+  base: estudo
+  porque: Evitar o erro é melhor do que explicá-lo. O tipo certo traz o teclado adequado e uma primeira validação.
+  medida: Comparamos o que o campo pede com o tipo declarado no código.
+  limite: É uma pergunta de sim ou não.
+  ressalva: Um campo de nome incomum pode não ser reconhecido.
+HEU-07:
+  conceito: Reconhecer em vez de lembrar
+  base: estudo
+  porque: Se o rótulo some ao digitar, a pessoa precisa lembrar o que o campo pedia, justamente na hora de revisar.
+  medida: Verificamos se cada campo tem um rótulo visível além do texto de exemplo.
+  limite: É uma pergunta de sim ou não.
+  ressalva: Não avaliamos se o texto do rótulo é claro.
+HEU-08:
+  conceito: Ajuda por perto
+  base: estudo
+  porque: Mesmo uma boa interface deixa dúvidas. É preciso haver um caminho para resolvê-las.
+  medida: Procuramos links de ajuda, contato, suporte ou similares.
+  limite: É uma pergunta de sim ou não, sobre uma lista de termos.
+  ressalva: Não avaliamos se a ajuda resolve o problema.

@@ -29,15 +29,29 @@ type Regra struct {
 	Aceite      string            `yaml:"aceite"`
 }
 
+//go:embed conceitos.yaml
+var conceitosYAML []byte
+
+// Conceito explica por que uma regra existe, como é medida e de onde vem o seu limite.
+type Conceito struct {
+	Conceito string `yaml:"conceito" json:"conceito"`
+	Base     string `yaml:"base" json:"base"` // norma, estudo ou projeto
+	Porque   string `yaml:"porque" json:"porque"`
+	Medida   string `yaml:"medida" json:"medida"`
+	Limite   string `yaml:"limite" json:"limite"`
+	Ressalva string `yaml:"ressalva" json:"ressalva"`
+}
+
 // Referencia é uma fonte conferida.
 type Referencia struct {
 	Texto string `yaml:"texto"`
 	URL   string `yaml:"url"`
 }
 
-// Regras e Referencias são carregadas uma vez, do conteúdo embutido no binário.
+// Regras, Conceitos e Referencias são carregadas uma vez, do conteúdo embutido no binário.
 var (
 	Regras      = ler[[]Regra](regrasYAML)
+	Conceitos   = ler[map[string]Conceito](conceitosYAML)
 	Referencias = ler[map[string]Referencia](referenciasYAML)
 )
 
