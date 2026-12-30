@@ -138,7 +138,7 @@ section.painel { gap: .75rem; }
 .bases li { display: grid; justify-items: start; align-content: start; gap: .75rem; }
 .etiqueta { padding: .1875rem .625rem; border-radius: 999px; background: var(--destaque); color: var(--texto-destaque); font-size: .8125rem; line-height: 1.46; }
 .dupla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.painel > .formula { max-width: none; padding: .875rem 1rem; border: 1px solid var(--linha); border-radius: 1rem; background: var(--codigo); color: var(--texto); font: 500 .8125rem/1.55 "JetBrains Mono", ui-monospace, monospace; }
+.painel > .formula { max-width: none; text-wrap: balance; padding: .875rem 1rem; border: 1px solid var(--linha); border-radius: 1rem; background: var(--codigo); color: var(--texto); font: 500 .8125rem/1.55 "JetBrains Mono", ui-monospace, monospace; }
 .botoes { display: flex; flex-wrap: wrap; gap: .75rem; }
 .leituras { grid-template-columns: minmax(0, 1fr) auto; column-gap: 3rem; align-items: center; }
 .leituras h2 { grid-column: 1 / -1; }
