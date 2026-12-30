@@ -15,6 +15,10 @@ Ferramenta open source e gratuita para avaliar interfaces de software com base e
 
 Link de site, ZIP de site estático, repositório público do GitHub, capturas de tela e arquivos do Figma.
 
+## Aderência à marca (opcional)
+
+Também está previsto o envio de um brandbook, guideline ou design system, para verificar se a interface segue as cores, a tipografia, os tamanhos de ícone e os espaçamentos da marca.
+
 ## Base científica
 
 O ponto de partida são as [notas de aula de IHC](https://lesandrop.github.io/site/teaching/IHC/index.html) do Prof. Lesandro Ponciano, confrontadas com a literatura da área: avaliação heurística, engenharia semiótica, percurso cognitivo, ergonomia e WCAG.
