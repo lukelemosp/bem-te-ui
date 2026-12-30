@@ -1,0 +1,42 @@
+name: Conferir
+
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  motor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: go vet ./... && go test ./...
+        working-directory: api
+
+  site:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Testar a entrada da área restrita
+        run: node --test infra/porteiro.test.mjs
+      - name: Gerar o site
+        working-directory: web
+        run: npm ci --no-fund --no-audit && npm run build
+      - name: Avaliar o site com o próprio Bem-te-UI
+        run: bash web/avaliar.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: web/dist
+          if-no-files-found: error
+          retention-days: 1

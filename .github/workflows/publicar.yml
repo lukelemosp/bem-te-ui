@@ -3,7 +3,7 @@ name: Publicar o site
 on:
   push:
     branches: [main]
-    paths: [infra/em-breve/**, .github/workflows/publicar.yml]
+    paths: [api/**, infra/em-breve/**, infra/enviar.sh, web/**, .github/workflows/**]
   workflow_dispatch:
 
 permissions:
@@ -14,7 +14,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  conferir:
+    uses: ./.github/workflows/conferir.yml
+
   publicar:
+    needs: conferir
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -22,12 +26,15 @@ jobs:
     permissions:
       contents: read
       id-token: write # credencial temporária da AWS
-    env:
-      PASTA: infra/em-breve
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # O site vem pronto da conferência: nenhum pacote do npm roda com a credencial da AWS.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: web/dist
       - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: ${{ vars.AWS_PAPEL_ARN }}
@@ -35,9 +42,7 @@ jobs:
       - name: Enviar os arquivos
         env:
           BUCKET: ${{ vars.AWS_BUCKET }}
-        run: |
-          test -f "$PASTA/index.html"
-          aws s3 sync "$PASTA" "s3://$BUCKET" --delete --cache-control "public, max-age=300" --no-progress
+        run: bash infra/enviar.sh "$BUCKET"
       - name: Limpar o cache
         env:
           DISTRIBUICAO: ${{ vars.AWS_DISTRIBUICAO_ID }}
@@ -45,4 +50,11 @@ jobs:
           id="$(aws cloudfront create-invalidation --distribution-id "$DISTRIBUICAO" --paths '/*' --query Invalidation.Id --output text)"
           aws cloudfront wait invalidation-completed --distribution-id "$DISTRIBUICAO" --id "$id"
       - name: Conferir o que está no ar
-        run: curl -fsS --retry 3 https://bemteui.com.br/ | cmp - "$PASTA/index.html"
+        run: |
+          curl -fsS --retry 3 https://bemteui.com.br/ | cmp - infra/em-breve/index.html
+          curl -fsS --retry 3 https://bemteui.com.br/entrar/ | cmp - infra/em-breve/entrar/index.html
+          # Sem a sessão, nada do site em construção pode sair.
+          for caminho in sobre/ site/index.html site/sobre/index.html $(cd web/dist && ls assets/*); do
+            codigo="$(curl -s -o /dev/null -w '%{http_code}' "https://bemteui.com.br/$caminho")"
+            [ "$codigo" = 404 ] || { echo "/$caminho respondeu $codigo sem sessão" >&2; exit 1; }
+          done

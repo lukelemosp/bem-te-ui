@@ -16,6 +16,20 @@ Parameters:
   FirewallArn:
     Type: String
     Description: Valor de FirewallArn da pilha criada com firewall.yml em us-east-1
+  # Preenchidos por acesso.sh. Vazios, ninguém entra. Ficam no código da função porque
+  # o plano Free não inclui o KeyValueStore; só quem administra a conta consegue ler.
+  AcessoHash:
+    Type: String
+    NoEcho: true
+    Default: ''
+    AllowedPattern: '^([0-9a-f]{64})?$'
+    Description: SHA-256 de usuario:senha em Base64
+  AcessoChave:
+    Type: String
+    NoEcho: true
+    Default: ''
+    AllowedPattern: '^([0-9a-f]{64})?$'
+    Description: Chave que assina as sessoes
 
 Resources:
   # Sem versionamento: o conteúdo é gerado a partir do Git e pode ser publicado de novo.
@@ -52,32 +66,89 @@ Resources:
         SigningBehavior: always
         SigningProtocol: sigv4
 
-  # Leva qualquer outro endereço ao domínio principal, mantendo o caminho e os parâmetros.
+  # Leva qualquer outro endereço ao domínio principal e decide qual versão do site entregar.
   # Também atende a distribuição de redirecionamento.yml.
+  # O login protege só a versão publicada: o código do site é público.
   Redirecionamento:
     Type: AWS::CloudFront::Function
     Properties:
       Name: !Sub '${AWS::StackName}-redirecionamento'
       AutoPublish: true
       FunctionConfig:
-        Comment: Leva ao dominio principal
+        Comment: Dominio principal e area restrita
         Runtime: cloudfront-js-2.0
       FunctionCode: !Sub |
+        var crypto = require('crypto');
+        var ORIGEM = 'https://${Dominio}';
+        var ACESSO = '${AcessoHash}';
+        var CHAVE = '${AcessoChave}';
+        var COOKIE = '__Host-ninho';
+        var DURACAO = 12 * 60 * 60;
+
+        function iguais(a, b) {
+          if (a.length !== b.length) return false;
+          var diferenca = 0;
+          for (var i = 0; i < a.length; i++) diferenca |= a.charCodeAt(i) ^ b.charCodeAt(i);
+          return diferenca === 0;
+        }
+        function assinar(texto) {
+          return crypto.createHmac('sha256', CHAVE).update(texto).digest('hex');
+        }
+        function responder(codigo, descricao, cabecalhos, cookie) {
+          var resposta = { statusCode: codigo, statusDescription: descricao, headers: cabecalhos || {} };
+          resposta.headers['cache-control'] = { value: 'no-store' };
+          if (cookie) resposta.cookies = cookie;
+          return resposta;
+        }
+        function cookie(valor, segundos) {
+          var c = {};
+          c[COOKIE] = { value: valor, attributes: 'Path=/; Max-Age=' + segundos + '; HttpOnly; Secure; SameSite=Strict' };
+          return c;
+        }
+        function entrou(pedido) {
+          var c = pedido.cookies[COOKIE];
+          if (!ACESSO || !CHAVE || !c) return false;
+          var partes = c.value.split('.');
+          if (partes.length !== 2 || !/^[0-9]{10}$/.test(partes[0])) return false;
+          return iguais(partes[1], assinar(partes[0])) && Number(partes[0]) > Date.now() / 1000;
+        }
+        function entrar(pedido) {
+          var c = pedido.headers.authorization;
+          var m = c && /^Basic ([A-Za-z0-9+\/=]{1,512})$/.exec(c.value);
+          var certo = m && ACESSO && CHAVE && iguais(crypto.createHash('sha256').update(m[1]).digest('hex'), ACESSO);
+          if (!certo) return responder(401, 'Unauthorized');
+          var fim = String(Math.floor(Date.now() / 1000) + DURACAO);
+          return responder(204, 'No Content', {}, cookie(fim + '.' + assinar(fim), DURACAO));
+        }
+
         function handler(event) {
           var pedido = event.request;
-          if (pedido.headers.host.value === '${Dominio}') return pedido;
-          var partes = [];
-          for (var nome in pedido.querystring) {
-            var q = pedido.querystring[nome];
-            (q.multiValue || [q]).forEach(function (v) {
-              partes.push(v.value === '' ? nome : nome + '=' + v.value);
-            });
+          var uri = pedido.uri;
+          if (pedido.headers.host.value !== '${Dominio}') {
+            var partes = [];
+            for (var nome in pedido.querystring) {
+              var q = pedido.querystring[nome];
+              (q.multiValue || [q]).forEach(function (v) {
+                partes.push(v.value === '' ? nome : nome + '=' + v.value);
+              });
+            }
+            return {
+              statusCode: 301,
+              statusDescription: 'Moved Permanently',
+              headers: { location: { value: ORIGEM + uri + (partes.length ? '?' + partes.join('&') : '') } }
+            };
           }
-          return {
-            statusCode: 301,
-            statusDescription: 'Moved Permanently',
-            headers: { location: { value: 'https://${Dominio}' + pedido.uri + (partes.length ? '?' + partes.join('&') : '') } }
-          };
+          if (uri === '/entrar/sessao') return entrar(pedido);
+          if (uri === '/sair') return responder(302, 'Found', { location: { value: ORIGEM + '/' } }, cookie('', 0));
+
+          // Um caminho com ".." poderia sair da pasta pública.
+          if (/\.\.|\/\/|\\|%2e|%2f|%5c/i.test(uri)) return responder(400, 'Bad Request');
+          // As duas versões usam os mesmos endereços: cada uma fica em uma pasta do bucket e, portanto, do cache.
+          var pasta = entrou(pedido) && uri.indexOf('/entrar/') !== 0 ? '/site' : '/em-breve';
+          if (uri.charAt(uri.length - 1) === '/') uri += 'index.html';
+          else if (uri.lastIndexOf('.') < uri.lastIndexOf('/')) return responder(302, 'Found', { location: { value: ORIGEM + uri + '/' } });
+          pedido.uri = pasta + uri;
+          return pedido;
         }
 
   Distribuicao:
@@ -89,7 +160,6 @@ Resources:
         WebACLId: !Ref FirewallArn
         Aliases:
           - !Ref Dominio
-        DefaultRootObject: index.html
         HttpVersion: http2and3
         IPV6Enabled: true
         PriceClass: PriceClass_All
@@ -114,7 +184,7 @@ Resources:
         CustomErrorResponses:
           - ErrorCode: 403
             ResponseCode: 404
-            ResponsePagePath: /index.html
+            ResponsePagePath: /em-breve/index.html
             ErrorCachingMinTTL: 60
         ViewerCertificate:
           AcmCertificateArn: !Ref CertificadoArn
