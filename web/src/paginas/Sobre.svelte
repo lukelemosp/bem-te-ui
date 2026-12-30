@@ -83,12 +83,11 @@
   </section>
 </div>
 
-<section class="painel" aria-labelledby="leituras">
-  <h2 id="leituras">Leituras e código</h2>
+<section class="painel leituras" aria-labelledby="leituras">
+  <h2 id="leituras">Leituras</h2>
+  <p>Este pássaro aprendeu a olhar com os livros. O gosto por olhar veio antes, nas aulas do Prof. Dr. <a href="https://lesandrop.github.io/site/">Lesandro Ponciano</a>, no curso de Sistemas de Informação da PUC Minas.</p>
   <ul class="botoes">
-    <li><a class="botao secundario" href={REPOSITORIO}><Icone nome="github" tamanho={18} />Código deste projeto</a></li>
-    <li><a class="botao secundario" href="{REPOSITORIO}/blob/main/api/internal/catalogo/referencias.yaml"><Icone nome="externo" tamanho={18} />Todas as referências</a></li>
-    <li><a class="botao secundario" href={fonte("wcag22")}><Icone nome="externo" tamanho={18} />WCAG 2.2</a></li>
+    <li><a class="botao" href="{REPOSITORIO}/blob/main/api/internal/catalogo/referencias.yaml"><Icone nome="externo" tamanho={18} />Todas as referências</a></li>
+    <li><a class="botao" href={fonte("wcag22")}><Icone nome="externo" tamanho={18} />WCAG 2.2</a></li>
   </ul>
-  <p class="atribuicao">Este pássaro aprendeu a olhar com os livros. O gosto por olhar veio antes, nas aulas do Prof. Dr. <a href="https://lesandrop.github.io/site/">Lesandro Ponciano</a>, no curso de Sistemas de Informação da PUC Minas.</p>
 </section>

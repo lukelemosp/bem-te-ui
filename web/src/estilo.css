@@ -46,7 +46,7 @@ main:focus { outline: none; }
 .logo img { width: 10.375rem; height: auto; }
 .menu-largo { flex: 1; margin-left: 2.5rem; }
 .menu-largo ul { display: flex; gap: .5rem; }
-.menu-largo .separado { margin-left: auto; }
+.menu-largo .separado { margin: 0 -.75rem 0 auto; }
 .cabecalho nav a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 .75rem; border-radius: 999px; color: var(--apoio); font-size: .9375rem; text-decoration: none; }
 .cabecalho nav a:hover { background: var(--suave); }
 .cabecalho nav a[aria-current] { background: var(--destaque); color: var(--texto-destaque); }
@@ -142,7 +142,9 @@ section.painel { gap: .75rem; }
 .dupla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .painel > .formula { max-width: none; padding: .875rem 1rem; border: 1px solid var(--linha); border-radius: 1rem; background: var(--codigo); color: var(--texto); font: 500 .8125rem/1.55 "JetBrains Mono", ui-monospace, monospace; }
 .botoes { display: flex; flex-wrap: wrap; gap: .75rem; }
-.painel > .atribuicao { max-width: 60ch; font-size: 1rem; }
+.leituras { grid-template-columns: minmax(0, 1fr) auto; column-gap: 3rem; align-items: center; }
+.leituras h2 { grid-column: 1 / -1; }
+.leituras > p { max-width: 75ch; font-size: 1rem; }
 
 .em-obras { display: grid; justify-items: center; gap: 1rem; padding: 3rem 0; text-align: center; }
 .em-obras p { max-width: 32rem; color: var(--apoio); }
@@ -152,6 +154,7 @@ section.painel { gap: .75rem; }
   .abrir-menu { display: grid; }
   .abertura { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 0; }
   .abertura .painel { width: 100%; max-width: 40rem; }
+  .leituras { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 45rem) {
   .so-largo { display: none; }
