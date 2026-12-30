@@ -160,7 +160,7 @@ func Abrir(ctx context.Context, permitirLocal bool) (*Navegador, error) {
 		opts = append(opts, chromedp.NoSandbox, chromedp.Flag("disable-dev-shm-usage", true))
 	}
 	// Em uma máquina lenta ou fria, o Chrome pode levar mais de 30 s para responder.
-	opts = append(opts, chromedp.WSURLReadTimeout(60*time.Second))
+	opts = append(opts, chromedp.StartTimeout(60*time.Second))
 	actx, c1 := chromedp.NewExecAllocator(ctx, opts...)
 	bctx, c2 := chromedp.NewContext(actx, chromedp.WithErrorf(func(string, ...any) {}))
 	n := &Navegador{ctx: bctx, proxy: proxy, fechar: func() { c2(); c1(); proxy.Fechar() }}
