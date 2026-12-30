@@ -29,7 +29,7 @@ func TestPaginas(t *testing.T) {
 	defer nav.Fechar()
 	avaliar := func(t *testing.T, nome string) *modelo.Relatorio {
 		t.Helper()
-		r, err := nav.Coletar(srv.URL+"/"+nome, navegador.Opcoes{})
+		r, err := nav.Coletar(srv.URL+"/"+nome, navegador.Opcoes{Progresso: func(s string) { t.Log(s) }})
 		if err != nil {
 			t.Fatal(err)
 		}

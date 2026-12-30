@@ -188,6 +188,7 @@ func (n *Navegador) Coletar(url string, op Opcoes) (*Resultado, error) {
 			if len(r.Coletas) == 0 {
 				return nil, err
 			}
+			op.Progresso(fmt.Sprintf("A tela %q falhou: %v", t.Nome, err))
 			r.Avisos = append(r.Avisos, fmt.Sprintf("A tela %q não pôde ser avaliada.", t.Nome))
 			continue
 		}
