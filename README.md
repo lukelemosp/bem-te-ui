@@ -1,6 +1,6 @@
-# Avaliador de interface humano-computador
+# Bem-te-UI
 
-Ferramenta open source e gratuita para avaliar interfaces de software com base em Interação Humano-Computador (IHC). Você informa um link ou envia arquivos e recebe um relatório em Markdown e PDF, pronto para ser lido por pessoas e por agentes que farão as correções.
+Avaliador de interface humano-computador: ferramenta open source e gratuita para avaliar interfaces de software com base em Interação Humano-Computador (IHC). Você informa um link ou envia arquivos e recebe um relatório em Markdown e PDF, pronto para ser lido por pessoas e por agentes que farão as correções.
 
 > **Em desenvolvimento.** Ainda não há versão utilizável. O que segue descreve o que está sendo construído.
 
