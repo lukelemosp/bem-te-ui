@@ -47,7 +47,7 @@
   titulo: Linhas de texto longas demais
   positivo: Linhas de texto com comprimento confortável
   criterio: Legibilidade (WCAG 1.4.8, nível AAA)
-  referencias: [dyson2004, bastien1992, wcag22]
+  referencias: [dyson2004, hhs2006, bastien1993, wcag22]
   correcao: Limite a largura do bloco de texto, por exemplo com max-width de 65ch.
   aceite: Parágrafos têm até 80 caracteres por linha.
 - id: ERG-03
@@ -56,7 +56,7 @@
   titulo: Textos muito pequenos
   positivo: Textos com bom tamanho de leitura
   criterio: Legibilidade (limite definido por este projeto)
-  referencias: [bastien1992]
+  referencias: [hhs2006, bastien1993]
   correcao: Use pelo menos 12 px em textos de apoio e 16 px no texto principal.
   aceite: Nenhum texto visível tem menos de 12 px.
 - id: ERG-04
@@ -74,7 +74,7 @@
   titulo: Texto justificado
   positivo: Textos alinhados sem espaços irregulares
   criterio: Legibilidade (WCAG 1.4.8, nível AAA)
-  referencias: [wcag22]
+  referencias: [wcag22, bastien1993]
   correcao: Troque text-align de justify para start.
   aceite: Nenhum parágrafo usa alinhamento justificado.
 - id: ERG-06
@@ -83,7 +83,7 @@
   titulo: Frases inteiras em letras maiúsculas
   positivo: Frases sem excesso de letras maiúsculas
   criterio: Legibilidade (critérios ergonômicos)
-  referencias: [bastien1992]
+  referencias: [bastien1993, hhs2006, arditi2007]
   correcao: Use maiúsculas só no início da frase e em nomes próprios. Para dar destaque, use peso ou tamanho.
   aceite: Nenhum texto com mais de 25 letras aparece todo em maiúsculas.
 - id: ERG-07
@@ -91,8 +91,8 @@
   severidade: 2
   titulo: Lista longa de opções sem organização
   positivo: Listas de opções organizadas
-  criterio: Tempo de escolha (lei de Hick-Hyman)
-  referencias: [hick1952, hyman1953]
+  criterio: Organização das opções (critérios ergonômicos; lei de Hick-Hyman)
+  referencias: [bastien1993, landauer1985, hick1952, hyman1953]
   correcao: Agrupe as opções com optgroup, ordene de um jeito previsível ou ofereça busca.
   aceite: Listas com mais de 15 opções estão agrupadas ou em ordem alfabética ou numérica.
 - id: ERG-08
@@ -191,6 +191,6 @@
   positivo: Há um caminho para ajuda ou contato
   criterio: "Heurística 10: ajuda e documentação"
   cobre: ["10"]
-  referencias: [nielsen1994]
+  referencias: [nielsen1994b]
   correcao: Inclua no menu ou no rodapé um link de ajuda, contato ou perguntas frequentes.
   aceite: A página tem um link de ajuda, contato, suporte ou similar.

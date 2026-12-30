@@ -35,14 +35,14 @@ ERG-02:
   porque: Em linhas muito longas, fica mais difícil encontrar o começo da linha seguinte.
   medida: Estimamos quantos caracteres cabem em cada linha dos parágrafos.
   limite: Os 80 caracteres vêm do nível AAA da WCAG.
-  ressalva: A pesquisa aponta o número de caracteres como a variável principal, mas não há consenso sobre um valor ideal.
+  ressalva: Não há consenso sobre um valor ideal. Linhas de 75 a 100 caracteres podem ser lidas mais rápido, embora as pessoas costumem preferir as mais curtas.
 ERG-03:
   conceito: Tamanho do texto
   base: projeto
   porque: Texto pequeno exige esforço, sobretudo de quem tem baixa visão ou lê no celular.
   medida: Lemos o tamanho calculado de cada texto visível.
   limite: A WCAG não define um tamanho mínimo. Os 12 px são uma escolha deste projeto.
-  ressalva: Fontes diferentes parecem maiores ou menores com o mesmo valor em pixels.
+  ressalva: É um piso, não o ideal. Um guia do governo dos Estados Unidos recomenda 12 pontos, cerca de 16 px. E fontes diferentes parecem maiores ou menores com o mesmo valor.
 ERG-04:
   conceito: Entrelinha
   base: norma
@@ -56,21 +56,21 @@ ERG-05:
   porque: Texto justificado cria espaços irregulares entre as palavras, o que atrapalha algumas pessoas, como as com dislexia.
   medida: Verificamos o alinhamento de cada bloco de texto.
   limite: O nível AAA da WCAG pede texto sem justificação.
-  ressalva: A hifenização reduz o problema, mas não é considerada na medida.
+  ressalva: Os critérios ergonômicos aceitam texto justificado quando o espaço entre as palavras é constante. Seguimos a norma, e a medida não considera a hifenização.
 ERG-06:
   conceito: Frases em maiúsculas
   base: projeto
-  porque: Em maiúsculas, as palavras perdem a variação de altura, e a frase costuma soar como um grito.
+  porque: Os critérios ergonômicos indicam que textos com maiúsculas e minúsculas são lidos mais rápido do que os escritos só em maiúsculas.
   medida: Procuramos textos com mais de 25 letras, todas maiúsculas.
   limite: As 25 letras são uma escolha deste projeto, para não apontar siglas e rótulos curtos.
-  ressalva: Há estudos que mostram vantagem das maiúsculas em letras muito pequenas ou para baixa visão. Por isso, é só um detalhe.
+  ressalva: A evidência é dividida. Um estudo de 2007 encontrou vantagem das maiúsculas em letras pequenas e para baixa visão. Por isso, é só um detalhe.
 ERG-07:
   conceito: Quantidade de opções
   base: projeto
-  porque: Pela lei de Hick-Hyman, o tempo de decisão cresce com o número de opções. Uma boa ordem permite pular direto para a certa.
+  porque: Encontramos uma opção com mais facilidade quando a lista segue uma ordem lógica. Pela lei de Hick-Hyman, o tempo de decisão também cresce com o número de opções.
   medida: Contamos as opções de cada lista e verificamos se há grupos ou ordem previsível.
-  limite: A lei descreve a tendência, não um máximo. As 15 opções são uma escolha deste projeto.
-  ressalva: Uma ordem que faz sentido no contexto, como do mais usado ao menos usado, pode não ser reconhecida.
+  limite: A lei descreve a tendência, não um máximo, e foi testada com até cerca de 10 opções. As 15 opções são uma escolha deste projeto.
+  ressalva: Uma ordem que faz sentido no contexto, como do mais usado ao menos usado, pode não ser reconhecida. E dividir a lista em muitos níveis pode deixar a escolha mais lenta.
 ERG-08:
   conceito: Consistência tipográfica
   base: projeto
