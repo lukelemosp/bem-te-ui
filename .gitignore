@@ -1,0 +1,11 @@
+# Documentação interna fica fora do repositório
+*.md
+!/README.md
+
+node_modules/
+dist/
+bin/
+*.exe
+*.log
+.env*
+.DS_Store
