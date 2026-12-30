@@ -18,7 +18,6 @@
   {#each secoes as [endereco, nome]}
     <li><a href={endereco} aria-current={endereco === caminho ? "page" : undefined}>{nome}</a></li>
   {/each}
-  <li class="separado"><a href="{REPOSITORIO}/issues/new/choose">Sugerir ou relatar</a></li>
 {/snippet}
 
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -39,6 +38,7 @@
   <ul>
     <li class="so-largo">Nada é armazenado</li>
     <li><a href="/privacidade/">Privacidade</a></li>
+    <li><a href="{REPOSITORIO}/issues/new/choose">Sugerir ou relatar</a></li>
     <li><a href={REPOSITORIO}>Código no GitHub</a></li>
   </ul>
 </footer>

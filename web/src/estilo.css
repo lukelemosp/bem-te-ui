@@ -46,13 +46,11 @@ main:focus { outline: none; }
 .logo img { width: 10.375rem; height: auto; }
 .menu-largo { flex: 1; margin-left: 2.5rem; }
 .menu-largo ul { display: flex; gap: .5rem; }
-.menu-largo .separado { margin: 0 -.75rem 0 auto; }
 .cabecalho nav a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 .75rem; border-radius: 999px; color: var(--apoio); font-size: .9375rem; text-decoration: none; }
 .cabecalho nav a:hover { background: var(--suave); }
 .cabecalho nav a[aria-current] { background: var(--destaque); color: var(--texto-destaque); }
 .abrir-menu { display: none; place-items: center; width: 2.75rem; height: 2.75rem; margin-left: auto; padding: 0; border: 0; border-radius: .875rem; background: none; }
 .menu-estreito { position: fixed; inset: 4.25rem 1rem auto auto; width: min(18rem, calc(100vw - 2rem)); max-height: calc(100vh - 5rem); overflow: auto; padding: .75rem; border: 1px solid var(--linha); border-radius: 1.5rem; background: var(--superficie); color: inherit; box-shadow: 0 .75rem 2rem rgb(51 44 39 / .18); }
-.menu-estreito .separado { margin-top: .5rem; padding-top: .5rem; border-top: 1px solid var(--linha); }
 
 main { flex: 1; display: grid; align-content: start; gap: 1.5rem; width: 100%; max-width: 80rem; margin: 0 auto; padding: 2.5rem; }
 main > *, main section { min-width: 0; }
@@ -144,7 +142,7 @@ section.painel { gap: .75rem; }
 .botoes { display: flex; flex-wrap: wrap; gap: .75rem; }
 .leituras { grid-template-columns: minmax(0, 1fr) auto; column-gap: 3rem; align-items: center; }
 .leituras h2 { grid-column: 1 / -1; }
-.leituras > p { max-width: 75ch; font-size: 1rem; }
+.leituras > p { max-width: 60ch; font-size: 1rem; }
 
 .em-obras { display: grid; justify-items: center; gap: 1rem; padding: 3rem 0; text-align: center; }
 .em-obras p { max-width: 32rem; color: var(--apoio); }
