@@ -50,6 +50,26 @@ func TestPaginas(t *testing.T) {
 		}
 	})
 
+	t.Run("vaga", func(t *testing.T) {
+		achados := map[string][]modelo.Ocorrencia{}
+		for _, v := range avaliar(t, "vaga.html").Achados() {
+			achados[v.ID] = v.Ocorrencias
+		}
+		// Cada regra aponta só o elemento errado e poupa o vizinho correto.
+		for id, seletor := range map[string]string{
+			"A11Y-titulo": "title", "ERG-10": "#vago", "ERG-11": "#centro", "ERG-12": "#falso", "HEU-09": "#a",
+		} {
+			if len(achados[id]) == 0 {
+				t.Errorf("%s não apontou %s", id, seletor)
+			}
+			for _, o := range achados[id] {
+				if o.Seletor != seletor {
+					t.Errorf("%s deveria apontar só %s: %+v", id, seletor, o)
+				}
+			}
+		}
+	})
+
 	t.Run("ruim", func(t *testing.T) {
 		r := avaliar(t, "ruim.html")
 		achou := map[string]bool{}

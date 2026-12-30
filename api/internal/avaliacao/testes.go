@@ -120,18 +120,40 @@ await expect(page.locator(":invalid, [aria-invalid=true]").first()).toBeVisible(
 		}
 	}
 	add(modelo.Teste{
+		Titulo: "Fazer uma inspeção semiótica", Como: "pessoa", Criterio: "Método de inspeção semiótica",
+		Motivo: "Entender o que a interface comunica exige interpretação.",
+		Passos: []string{
+			"Defina quem usa, com que objetivo e que parte será examinada.",
+			"Leia ajudas, avisos e mensagens de erro. Escreva o que eles dizem sobre para quem é o sistema, para que serve e como usar.",
+			"Repita com o que aparece parado na tela: textos, ícones e disposição.",
+			"Repita com o que só se percebe ao interagir: mudanças, respostas e transições.",
+			"Compare as três mensagens e procure contradições, repetições e lacunas.",
+			"Conclua se a interface comunica bem o que pretende e a quem.",
+		},
+		Esperado: "As três mensagens são coerentes entre si e com a intenção de quem projetou.",
+	})
+	add(modelo.Teste{
 		Titulo: "Fazer um percurso cognitivo", Como: "pessoa", Criterio: "Percurso cognitivo",
 		Motivo: "Depende de conhecer a tarefa e quem vai realizá-la.",
 		Passos: []string{
-			"Escolha uma tarefa e liste os passos para concluí-la.",
-			"Em cada passo, pergunte: a pessoa vai querer fazer isso? Vai notar o controle? Vai associá-lo ao que quer? Vai entender que avançou?",
+			"Descreva quem vai usar e o que essa pessoa já sabe.",
+			"Escolha uma tarefa representativa e liste as ações para concluí-la.",
+			"Em cada ação, pergunte: a pessoa vai tentar chegar a esse resultado? Vai notar que a ação certa está disponível? Vai associá-la ao que quer? Depois de agir, vai perceber que avançou?",
+			"Justifique cada resposta com o que aparece na tela. Onde não houver justificativa, há um problema.",
 		},
-		Esperado: "As quatro respostas são “sim” em todos os passos.",
+		Esperado: "As quatro respostas são “sim” em todas as ações, com uma justificativa plausível.",
 	})
 	add(modelo.Teste{
 		Titulo: "Observar pessoas usando a interface", Como: "usuarios", Criterio: "Teste de usabilidade; SUS; avaliação de comunicabilidade",
-		Motivo:   "Nenhuma medição automática substitui observar quem usa.",
-		Passos:   []string{"Convide pessoas do público real; cinco é um ponto de partida, não uma garantia.", "Peça que realizem tarefas reais, sem ajudar.", "Anote rupturas de comunicação e, ao final, aplique o SUS."},
+		Motivo: "Nenhuma medição automática substitui observar quem usa.",
+		Passos: []string{
+			"Convide pessoas do público real. Cinco por rodada é um bom começo, mas problemas raros podem escapar: corrija e teste de novo.",
+			"Explique o estudo, diga que o teste é da interface, e não da pessoa, e peça o consentimento dela.",
+			"Faça antes um teste-piloto com alguém de fora da equipe.",
+			"Peça que realize tarefas reais, sem conduzir nem ajudar. Pensar em voz alta revela os motivos, mas não meça o tempo nesse caso.",
+			"Anote os momentos em que a comunicação falha, como “Cadê?”, “E agora?” e “O que é isto?”.",
+			"Ao final, aplique o SUS. A média costuma ficar perto de 70, e o resultado não é uma porcentagem.",
+		},
 		Esperado: "As pessoas concluem as tarefas, e as dificuldades viram melhorias.",
 	})
 	return ts

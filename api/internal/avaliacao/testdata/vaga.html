@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Untitled Document</title>
+<style>
+body { margin: 0; padding: 16px; font: 16px/1.6 sans-serif; } p { max-width: 60ch; } .centro { text-align: center; }
+label { display: block; margin-top: 24px; } .estrela label.exige::after { content: " *"; }
+</style>
+</head>
+<body>
+<main>
+<h1>Regras de texto e formulário</h1>
+<p>Para baixar o manual, <a id="vago" href="/manual">clique aqui</a>. <a id="claro" href="/precos">Tabela de preços</a></p>
+<p id="centro" class="centro">Este parágrafo é longo e está centralizado, de modo que cada linha começa em um ponto diferente da tela. Quem lê precisa procurar o começo da próxima linha a cada volta, em vez de confiar no movimento automático dos olhos. Ele continua por mais algumas frases só para passar do limite de linhas em todas as telas avaliadas, inclusive na mais larga delas, que é a do computador.</p>
+<p>Um trecho <span id="falso" style="text-decoration: underline">parece um link</span>, mas não é. <span id="mao" style="text-decoration: underline; cursor: pointer">Este responde ao clique</span>.</p>
+<form id="mudo"><label for="a">Nome</label><input id="a" required><label for="b">Apelido</label><input id="b"><button>Enviar cadastro</button></form>
+<form class="estrela"><label class="exige" for="c">Cidade</label><input id="c" required><label for="d">Bairro</label><input id="d"><button>Enviar endereço</button></form>
+<form><label for="e">Um campo só</label><input id="e" required><button>Enviar campo</button></form>
+</main>
+</body>
+</html>

@@ -87,6 +87,13 @@
         .map((e) => falha(e, "sem foco pelo teclado", "recebe foco com Tab")));
     },
 
+    "A11Y-titulo": () => {
+      const t = texto(document.title);
+      const vago = /^(untitled( (document|page))?|no title|new page( \d+)?|document|title|page title|sem t[íi]tulo|(documento|p[áa]gina) sem t[íi]tulo|nova p[áa]gina|t[íi]tulo( da p[áa]gina)?|react app|vite( \+ \w+)*( app)?|create next app|[^\s/]+\.(html?|php|aspx?|jsp))$/i;
+      // Sem título, quem aponta é o axe-core.
+      return res(t ? 1 : 0, vago.test(t) ? [{ ...falha(null, texto(t, 60), "assunto da página"), seletor: "title" }] : []);
+    },
+
     "ERG-01": () => {
       if (!navigator.maxTouchPoints) return res(0, []);
       // Sem a meta viewport, o celular desenha a página larga e a encolhe para caber.
@@ -95,7 +102,9 @@
         if (recortado(e)) return false;
         // Links dentro de frases são exceção, como na WCAG.
         if (e.localName === "a" && estilo(e).display === "inline") {
-          const pai = e.parentElement;
+          // Negrito e outras marcas em volta do link não são a frase.
+          let pai = e.parentElement;
+          while (pai && pai.parentElement && estilo(pai).display === "inline") pai = pai.parentElement;
           if (pai && texto(pai.innerText, 9999).length > texto(e.innerText, 9999).length + 10) return false;
         }
         return true;
@@ -188,6 +197,26 @@
       return res(total, falhas);
     },
 
+    "ERG-10": () => {
+      const ls = lista("a[href]").filter((a) => visivel(a) && nome(a));
+      const vago = /^(clique( aqui)?|aqui|(acesse|veja|confira) aqui|(este )?link|mais|click( here)?|here|(this )?link|more)$/i;
+      const limpo = (a) => nome(a).replace(/[\s.!:…>»→]+$/u, "");
+      return res(ls.length, ls.filter((a) => vago.test(limpo(a))).map((a) => falha(a, `"${texto(nome(a), 40)}"`, "nome do destino ou da ação")));
+    },
+
+    "ERG-11": () => {
+      const ps = lista("p,li,dd,blockquote").filter((e) => visivel(e) && !e.querySelector("p,li,div,table") && linhas(e) > 4);
+      return res(ps.length, ps.filter((e) => /center/.test(estilo(e).textAlign)).map((e) => falha(e, `${linhas(e)} linhas centralizadas`, "alinhado ao início")));
+    },
+
+    "ERG-12": () => {
+      const es = comTexto().filter((e) => estilo(e).textDecorationLine.includes("underline"));
+      const pode = 'a,button,label,summary,abbr,ins,[onclick],[role="link"],[role="button"],[role="tab"],[contenteditable="true"]';
+      // O cursor de mão indica que o texto responde ao clique.
+      return res(comTexto().length, es.filter((e) => !e.closest(pode) && estilo(e).cursor !== "pointer" && e.tabIndex < 0)
+        .map((e) => falha(e, "sublinhado sem link", "sublinhado só em links")));
+    },
+
     "HEU-01": () => {
       const aqui = location.origin + location.pathname.replace(/\/$/, "");
       const navs = lista('nav,[role="navigation"]').filter(visivel);
@@ -247,6 +276,34 @@
       // inputmode adequado também mostra o teclado certo.
       return res(cs.length, cs.filter(({ c, e }) => !e.includes(c.type) && !e.includes(c.inputMode))
         .map(({ c, e }) => falha(c, `type="${c.type}"`, `type="${e[0]}"`)));
+    },
+
+    "HEU-09": () => {
+      const grupos = new Map();
+      for (const c of campos()) {
+        if (!c.form || c.disabled || c.readOnly || c.type === "search") continue;
+        grupos.set(c.form, [...(grupos.get(c.form) || []), c]);
+      }
+      const sinal = (el) => ["::before", "::after"].map((p) => getComputedStyle(el, p).content).join(" ");
+      const volta = (c) => {
+        // Sobe até o maior bloco que ainda pertence só a este campo.
+        let b = c;
+        while (b.parentElement && b.parentElement !== c.form && lista(CAMPO, b.parentElement).length === 1) b = b.parentElement;
+        const rotulos = [...(c.labels || [])], ids = `${c.getAttribute("aria-labelledby") || ""} ${c.getAttribute("aria-describedby") || ""}`.split(/\s+/).filter(Boolean);
+        const partes = [b, ...rotulos, ...ids.map((i) => document.getElementById(i)).filter(Boolean)];
+        return partes.map((p) => `${p === c ? "" : p.innerText || ""} ${[p, ...lista("label,span,legend,abbr,em,strong", p)].map(sinal).join(" ")}`).join(" ") + ` ${c.placeholder || ""}`;
+      };
+      const falhas = [];
+      let total = 0;
+      for (const [f, cs] of grupos) {
+        const exige = (c) => c.required || c.getAttribute("aria-required") === "true";
+        const sim = cs.filter(exige), nao = cs.filter((c) => !exige(c));
+        if (!sim.length || !nao.length) continue;
+        total++;
+        const mudos = sim.filter((c) => !/[*＊]|obrigat[óo]ri|required|mandatory/i.test(volta(c)));
+        if (mudos.length && !nao.every((c) => /opciona|optional|facultativ/i.test(volta(c)))) falhas.push(falha(mudos[0], `${mudos.length} de ${sim.length} campos obrigatórios sem aviso`, "obrigatórios ou opcionais identificados"));
+      }
+      return res(total, falhas);
     },
 
     "HEU-07": () => {

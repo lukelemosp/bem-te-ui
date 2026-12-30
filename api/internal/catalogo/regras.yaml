@@ -32,6 +32,17 @@
   correcao: Troque larguras fixas por max-width e permita quebra de linha. Tabelas e mapas podem rolar dentro do próprio contêiner.
   aceite: Com 320 px de largura, a página não rola na horizontal.
 
+- id: A11Y-titulo
+  categoria: acessibilidade
+  severidade: 3
+  titulo: O título da aba não diz de que página se trata
+  positivo: O título da aba identifica a página
+  criterio: WCAG 2.4.2, nível A
+  cobre: ["2.4.2"]
+  referencias: [wcag22, hhs2006]
+  correcao: Escreva em title o assunto da página e, depois, o nome do site.
+  aceite: O título da aba descreve a página e não é um texto padrão nem um nome de arquivo.
+
 - id: ERG-01
   categoria: ergonomia
   severidade: 2
@@ -65,7 +76,7 @@
   titulo: Entrelinha apertada nos parágrafos
   positivo: Parágrafos com boa entrelinha
   criterio: Legibilidade (WCAG 1.4.8, nível AAA)
-  referencias: [bastien1992, wcag22]
+  referencias: [bastien1993, wcag22]
   correcao: Defina line-height de 1.5 ou mais nos parágrafos.
   aceite: Parágrafos com três linhas ou mais têm entrelinha de pelo menos 1,5.
 - id: ERG-05
@@ -83,7 +94,7 @@
   titulo: Frases inteiras em letras maiúsculas
   positivo: Frases sem excesso de letras maiúsculas
   criterio: Legibilidade (critérios ergonômicos)
-  referencias: [bastien1993, hhs2006, arditi2007]
+  referencias: [bastien1993, hhs2006, johnson2014, arditi2007]
   correcao: Use maiúsculas só no início da frase e em nomes próprios. Para dar destaque, use peso ou tamanho.
   aceite: Nenhum texto com mais de 25 letras aparece todo em maiúsculas.
 - id: ERG-07
@@ -92,7 +103,7 @@
   titulo: Lista longa de opções sem organização
   positivo: Listas de opções organizadas
   criterio: Organização das opções (critérios ergonômicos; lei de Hick-Hyman)
-  referencias: [bastien1993, landauer1985, hick1952, hyman1953]
+  referencias: [bastien1993, hhs2006, landauer1985, hick1952, hyman1953]
   correcao: Agrupe as opções com optgroup, ordene de um jeito previsível ou ofereça busca.
   aceite: Listas com mais de 15 opções estão agrupadas ou em ordem alfabética ou numérica.
 - id: ERG-08
@@ -101,7 +112,7 @@
   titulo: Muitas famílias tipográficas
   positivo: Conjunto tipográfico enxuto
   criterio: Homogeneidade (limite definido por este projeto)
-  referencias: [bastien1992]
+  referencias: [bastien1993]
   correcao: Reduza as famílias e crie hierarquia com tamanho e peso.
   aceite: A página usa até três famílias tipográficas.
 - id: ERG-09
@@ -110,9 +121,37 @@
   titulo: Rótulo mais perto de outro campo do que do seu
   positivo: Rótulos próximos dos seus campos
   criterio: Proximidade (Gestalt)
-  referencias: [wagemans2012, bastien1992]
+  referencias: [wagemans2012, bastien1993, hhs2006]
   correcao: Diminua o espaço entre o rótulo e o seu campo ou aumente o espaço entre os grupos.
   aceite: Cada rótulo está mais perto do próprio campo do que do campo anterior.
+
+- id: ERG-10
+  categoria: ergonomia
+  severidade: 2
+  titulo: Links que não dizem para onde levam
+  positivo: Os links dizem para onde levam
+  criterio: Significado das denominações (critérios ergonômicos; WCAG 2.4.9, nível AAA)
+  referencias: [wcag22, hhs2006, bastien1993]
+  correcao: Troque textos como "clique aqui" pelo nome do destino ou da ação.
+  aceite: Cada link faz sentido quando lido sozinho.
+- id: ERG-11
+  categoria: ergonomia
+  severidade: 1
+  titulo: Parágrafos longos centralizados
+  positivo: Parágrafos longos alinhados ao início
+  criterio: Legibilidade (limite definido por este projeto)
+  referencias: [johnson2014]
+  correcao: Alinhe ao início os textos longos. Deixe a centralização para títulos e frases curtas.
+  aceite: Nenhum parágrafo com mais de quatro linhas é centralizado.
+- id: ERG-12
+  categoria: ergonomia
+  severidade: 1
+  titulo: Texto sublinhado que não é link
+  positivo: Sublinhado só onde há link
+  criterio: Pistas de clique (diretriz 10:4 do guia do HHS)
+  referencias: [hhs2006]
+  correcao: Tire o sublinhado e use peso, tamanho ou cor para destacar.
+  aceite: Nenhum texto sublinhado parece um link sem ser.
 
 - id: HEU-01
   categoria: heuristicas
@@ -174,6 +213,16 @@
   referencias: [nielsen1994]
   correcao: Use type="email", "tel", "url" ou "password" conforme o dado. O navegador ajuda a validar e mostra o teclado certo.
   aceite: Campos de e-mail, telefone, endereço web e senha usam o tipo correspondente.
+- id: HEU-09
+  categoria: heuristicas
+  severidade: 2
+  titulo: O formulário não distingue campos obrigatórios e opcionais
+  positivo: O formulário distingue campos obrigatórios e opcionais
+  criterio: "Heurística 5: prevenção de erros"
+  cobre: ["5"]
+  referencias: [nielsen1994, hhs2006]
+  correcao: Escreva "obrigatório" ou "opcional" junto ao rótulo. Se usar asterisco, explique o que ele significa.
+  aceite: Antes de enviar, a pessoa sabe quais campos precisa preencher.
 - id: HEU-07
   categoria: heuristicas
   severidade: 2

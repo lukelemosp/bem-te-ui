@@ -7,7 +7,9 @@ nielsen1993: {texto: "Nielsen e Landauer. A mathematical model of the finding of
 faulkner2003: {texto: "Faulkner. Beyond the five-user assumption. Behavior Research Methods, 2003.", url: "https://doi.org/10.3758/bf03195514"}
 desouza2005: {texto: "de Souza. The Semiotic Engineering of Human-Computer Interaction. MIT Press, 2005.", url: "https://doi.org/10.7551/mitpress/6175.001.0001"}
 desouza2006: {texto: "de Souza et al. The semiotic inspection method. IHC, 2006.", url: "https://doi.org/10.1145/1298023.1298044"}
+desouza2009: {texto: "de Souza e Leitão. Semiotic Engineering Methods for Scientific Research in HCI. 2009.", url: "https://doi.org/10.1007/978-3-031-02185-5"}
 prates2000: {texto: "Prates, de Souza e Barbosa. A method for evaluating the communicability of user interfaces. Interactions, 2000.", url: "https://doi.org/10.1145/328595.328608"}
+wharton1994: {texto: "Wharton et al. The cognitive walkthrough method: a practitioner's guide. Em: Nielsen e Mack (orgs.). Usability Inspection Methods. Wiley, 1994.", url: "https://www.nngroup.com/books/usability-inspection-methods/"}
 polson1992: {texto: "Polson et al. Cognitive walkthroughs. International Journal of Man-Machine Studies, 1992.", url: "https://doi.org/10.1016/0020-7373(92)90039-n"}
 mahatody2010: {texto: "Mahatody, Sagar e Kolski. State of the art on the cognitive walkthrough method. IJHCI, 2010.", url: "https://doi.org/10.1080/10447311003781409"}
 bastien1993: {texto: "Bastien e Scapin. Ergonomic criteria for the evaluation of human-computer interfaces. INRIA, RT-0156, 1993.", url: "https://inria.hal.science/inria-00070012v1"}
@@ -20,6 +22,7 @@ hyman1953: {texto: "Hyman. Stimulus information as a determinant of reaction tim
 landauer1985: {texto: "Landauer e Nachbar. Selection from alphabetic and numeric menu trees using a touch screen. CHI, 1985.", url: "https://doi.org/10.1145/317456.317470"}
 arditi2007: {texto: "Arditi e Cho. Letter case and text legibility in normal and low vision. Vision Research, 2007.", url: "https://doi.org/10.1016/j.visres.2007.06.010"}
 hhs2006: {texto: "U.S. Department of Health and Human Services. Research-Based Web Design & Usability Guidelines. 2006.", url: "https://www.govinfo.gov/app/details/GOVPUB-HE-PURL-LPS73842"}
+johnson2014: {texto: "Johnson. Reading is unnatural. Em: Designing with the Mind in Mind. 2ª edição. Morgan Kaufmann, 2014.", url: "https://doi.org/10.1016/b978-0-12-407914-4.00006-3"}
 dyson2004: {texto: "Dyson. How physical text layout affects reading from screen. Behaviour & Information Technology, 2004.", url: "https://doi.org/10.1080/01449290410001715714"}
 wagemans2012: {texto: "Wagemans et al. A century of Gestalt psychology in visual perception. Psychological Bulletin, 2012.", url: "https://doi.org/10.1037/a0029333"}
 bangor2008: {texto: "Bangor, Kortum e Miller. An empirical evaluation of the System Usability Scale. IJHCI, 2008.", url: "https://doi.org/10.1080/10447310802205776"}

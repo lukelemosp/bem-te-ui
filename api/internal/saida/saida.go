@@ -92,7 +92,7 @@ func porSituacao(r *modelo.Relatorio, s string) []modelo.Verificacao {
 
 // referencias devolve as fontes citadas, em ordem alfabética.
 func referencias(r *modelo.Relatorio) []catalogo.Referencia {
-	ids := map[string]bool{"nielsen1994": true, "vigo2013": true, "faulkner2003": true, "bangor2008": true}
+	ids := map[string]bool{"nielsen1994": true, "vigo2013": true, "faulkner2003": true, "bangor2008": true, "wharton1994": true, "desouza2009": true, "prates2000": true}
 	for _, v := range r.Verificacoes {
 		for _, x := range v.Referencias {
 			ids[x] = true

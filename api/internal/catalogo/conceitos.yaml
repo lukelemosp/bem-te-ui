@@ -22,6 +22,13 @@ A11Y-reflow:
   medida: Abrimos a página com 320 px de largura e verificamos se surge rolagem horizontal.
   limite: Os 320 px vêm da norma e equivalem a uma tela de 1280 px com zoom de 400%.
   ressalva: Se a página esconde o que sobra, uma pessoa precisa conferir se algo foi cortado.
+A11Y-titulo:
+  conceito: Título da página
+  base: norma
+  porque: O título aparece na aba, no histórico e nos favoritos, e é a primeira coisa que muitos leitores de tela anunciam.
+  medida: Comparamos o título com textos padrão conhecidos, como "Untitled", e com nomes de arquivo.
+  limite: A norma exige um título que descreva o assunto ou a finalidade da página.
+  ressalva: Reconhecemos títulos claramente vazios de sentido. Só uma pessoa sabe se os demais descrevem bem a página.
 ERG-01:
   conceito: Tamanho do alvo
   base: norma
@@ -60,10 +67,10 @@ ERG-05:
 ERG-06:
   conceito: Frases em maiúsculas
   base: projeto
-  porque: Os critérios ergonômicos indicam que textos com maiúsculas e minúsculas são lidos mais rápido do que os escritos só em maiúsculas.
+  porque: Leitores experientes costumam ler textos em maiúsculas de 10% a 15% mais devagar, ao que tudo indica por falta de prática.
   medida: Procuramos textos com mais de 25 letras, todas maiúsculas.
   limite: As 25 letras são uma escolha deste projeto, para não apontar siglas e rótulos curtos.
-  ressalva: A evidência é dividida. Um estudo de 2007 encontrou vantagem das maiúsculas em letras pequenas e para baixa visão. Por isso, é só um detalhe.
+  ressalva: A maioria das fontes concorda, mas um estudo de 2007 encontrou vantagem das maiúsculas em letras pequenas e para baixa visão. Por isso, é só um detalhe.
 ERG-07:
   conceito: Quantidade de opções
   base: projeto
@@ -85,6 +92,27 @@ ERG-09:
   medida: Comparamos a distância do rótulo ao próprio campo com a distância ao campo anterior.
   limite: Não há número fixo. O rótulo só precisa estar mais perto do campo certo.
   ressalva: Bordas e cores também agrupam e não entram na conta.
+ERG-10:
+  conceito: Links que se explicam
+  base: norma
+  porque: Muita gente percorre a página olhando só os links, e leitores de tela podem listá-los fora do contexto. "Clique aqui" não ajuda nenhuma dessas pessoas.
+  medida: Comparamos o nome de cada link com uma lista curta de textos genéricos, como "clique aqui" e "mais".
+  limite: O nível AAA da WCAG pede que o link seja entendido sozinho e cita "clique aqui" como falha.
+  ressalva: O nível A aceita que a frase ao redor explique o link. Outros textos vagos podem não ser reconhecidos.
+ERG-11:
+  conceito: Texto centralizado
+  base: projeto
+  porque: Ao terminar uma linha, o olho volta sempre para o mesmo ponto. Em texto centralizado, cada linha começa em um lugar diferente.
+  medida: Procuramos parágrafos centralizados com mais de quatro linhas.
+  limite: As quatro linhas são uma escolha deste projeto, para não apontar chamadas e frases curtas.
+  ressalva: O apoio vem de um livro e de guias para dislexia. Não encontramos estudo que meça o tamanho do efeito.
+ERG-12:
+  conceito: Sublinhado
+  base: estudo
+  porque: Na web, sublinhado quer dizer link. Quando não é, a pessoa clica, nada acontece, e ela passa a duvidar dos outros sinais.
+  medida: Procuramos textos sublinhados fora de links, botões e abreviações.
+  limite: É uma pergunta de sim ou não.
+  ressalva: Um texto que responde ao clique sem que o código informe isso pode ser apontado por engano.
 HEU-01:
   conceito: Saber onde se está
   base: estudo
@@ -127,6 +155,13 @@ HEU-06:
   medida: Comparamos o que o campo pede com o tipo declarado no código.
   limite: É uma pergunta de sim ou não.
   ressalva: Um campo de nome incomum pode não ser reconhecido.
+HEU-09:
+  conceito: Obrigatório ou opcional
+  base: estudo
+  porque: Quem não sabe o que é obrigatório preenche demais ou descobre o erro só depois de enviar.
+  medida: Em formulários com campos dos dois tipos, verificamos se todos os obrigatórios ou todos os opcionais estão identificados.
+  limite: É uma pergunta de sim ou não.
+  ressalva: As fontes divergem sobre marcar os obrigatórios, os opcionais ou os dois. Aceitamos qualquer uma das formas. O que só é conferido depois do envio não aparece nesta medida.
 HEU-07:
   conceito: Reconhecer em vez de lembrar
   base: estudo
