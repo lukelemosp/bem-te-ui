@@ -1,0 +1,20 @@
+name: Fazer uma sugestão
+description: Uma ideia para melhorar a ferramenta
+title: "Sugestão: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: ideia
+    attributes:
+      label: Qual é a sua ideia?
+    validations:
+      required: true
+  - type: textarea
+    id: motivo
+    attributes:
+      label: Que dificuldade ela resolve?
+  - type: input
+    id: referencia
+    attributes:
+      label: Referência
+      description: Se for um critério de avaliação, indique o artigo, o livro ou a norma.

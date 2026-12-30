@@ -1,0 +1,40 @@
+name: Relatar um problema
+description: Algo não funcionou como deveria
+title: "Problema: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por avisar! Esta página é pública: não inclua senhas, chaves, endereços internos nem dados pessoais.
+  - type: textarea
+    id: aconteceu
+    attributes:
+      label: O que aconteceu?
+      description: Conte também o que você esperava que acontecesse.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como podemos repetir?
+      placeholder: |
+        1. Abri a tela inicial
+        2. Informei um link
+        3. ...
+  - type: dropdown
+    id: entrada
+    attributes:
+      label: O que você estava avaliando?
+      options:
+        - Link de site
+        - Plataforma com login
+        - Arquivo ZIP
+        - Repositório do GitHub
+        - Captura de tela
+        - Figma
+        - Não se aplica
+  - type: input
+    id: navegador
+    attributes:
+      label: Navegador e dispositivo
