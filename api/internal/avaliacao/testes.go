@@ -151,8 +151,9 @@ await expect(page.locator(":invalid, [aria-invalid=true]").first()).toBeVisible(
 			"Explique o estudo, diga que o teste é da interface, e não da pessoa, e peça o consentimento dela.",
 			"Faça antes um teste-piloto com alguém de fora da equipe.",
 			"Peça que realize tarefas reais, sem conduzir nem ajudar. Pensar em voz alta revela os motivos, mas não meça o tempo nesse caso.",
+			"Se a pessoa permitir, grave a tela para rever o uso depois.",
 			"Anote os momentos em que a comunicação falha, como “Cadê?”, “E agora?” e “O que é isto?”.",
-			"Ao final, aplique o SUS. A média costuma ficar perto de 70, e o resultado não é uma porcentagem.",
+			"Ao final, aplique o SUS. A média costuma ficar perto de 68, e o resultado não é uma porcentagem.",
 		},
 		Esperado: "As pessoas concluem as tarefas, e as dificuldades viram melhorias.",
 	})

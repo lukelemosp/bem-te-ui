@@ -26,6 +26,22 @@ func TestCatalogoCompleto(t *testing.T) {
 	}
 }
 
+func conferir(t *testing.T, id string, c Conceito) {
+	t.Helper()
+	if c.Conceito == "" || c.Porque == "" || c.Medida == "" || c.Limite == "" || c.Ressalva == "" {
+		t.Errorf("%s tem explicação incompleta", id)
+	}
+	if c.Base != "norma" && c.Base != "estudo" && c.Base != "projeto" {
+		t.Errorf("%s tem base desconhecida: %q", id, c.Base)
+	}
+}
+
+func TestCriteriosCompletos(t *testing.T) {
+	for id, c := range Criterios {
+		conferir(t, id, c)
+	}
+}
+
 func TestTodaRegraTemExplicacao(t *testing.T) {
 	for _, r := range Regras {
 		c, ok := Conceitos[r.ID]
@@ -33,12 +49,7 @@ func TestTodaRegraTemExplicacao(t *testing.T) {
 			t.Errorf("%s não tem explicação", r.ID)
 			continue
 		}
-		if c.Conceito == "" || c.Porque == "" || c.Medida == "" || c.Limite == "" || c.Ressalva == "" {
-			t.Errorf("%s tem explicação incompleta", r.ID)
-		}
-		if c.Base != "norma" && c.Base != "estudo" && c.Base != "projeto" {
-			t.Errorf("%s tem base desconhecida: %q", r.ID, c.Base)
-		}
+		conferir(t, r.ID, c)
 	}
 	if len(Conceitos) != len(Regras) {
 		t.Errorf("há %d explicações para %d regras", len(Conceitos), len(Regras))

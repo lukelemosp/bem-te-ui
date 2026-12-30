@@ -41,7 +41,7 @@ A página é aberta em desktop, celular e tema escuro. O avaliador só observa: 
 
 Avaliação heurística, engenharia semiótica, percurso cognitivo, ergonomia e WCAG.
 
-> *Este pássaro aprendeu a olhar com os livros. O gosto por olhar veio antes, nas aulas do Prof. Dr. [Lesandro Ponciano](https://lesandrop.github.io/site/teaching/IHC/index.html), no curso de Sistemas de Informação da PUC Minas.*
+> *Este pássaro aprendeu a olhar com os livros. O gosto por olhar veio antes, nas aulas do Prof. Dr. [Lesandro Ponciano](https://lesandrop.github.io/site/), no curso de Sistemas de Informação da PUC Minas.*
 
 ## Stack
 

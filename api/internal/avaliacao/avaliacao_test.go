@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/lukelemosp/bem-te-ui/api/internal/avaliacao"
+	"github.com/lukelemosp/bem-te-ui/api/internal/catalogo"
 	"github.com/lukelemosp/bem-te-ui/api/internal/modelo"
 	"github.com/lukelemosp/bem-te-ui/api/internal/navegador"
 	"github.com/lukelemosp/bem-te-ui/api/internal/saida"
@@ -35,7 +36,13 @@ func TestPaginas(t *testing.T) {
 		if len(r.Coletas) != 3 {
 			t.Fatalf("esperava 3 telas, obteve %d: %v", len(r.Coletas), r.Avisos)
 		}
-		return avaliacao.Montar(srv.URL+"/"+nome, r, time.Now())
+		rel := avaliacao.Montar(srv.URL+"/"+nome, r, time.Now())
+		for _, v := range rel.Verificacoes {
+			if _, ok := catalogo.Explicar(v.ID, v.Cobre); !ok {
+				t.Errorf("%s (%s) não tem explicação", v.ID, v.Criterio)
+			}
+		}
+		return rel
 	}
 
 	t.Run("boa", func(t *testing.T) {

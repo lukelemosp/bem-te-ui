@@ -32,6 +32,9 @@ type Regra struct {
 //go:embed conceitos.yaml
 var conceitosYAML []byte
 
+//go:embed criterios.yaml
+var criteriosYAML []byte
+
 // Conceito explica por que uma regra existe, como é medida e de onde vem o seu limite.
 type Conceito struct {
 	Conceito string `yaml:"conceito" json:"conceito"`
@@ -48,12 +51,26 @@ type Referencia struct {
 	URL   string `yaml:"url"`
 }
 
-// Regras, Conceitos e Referencias são carregadas uma vez, do conteúdo embutido no binário.
+// Regras, Conceitos, Criterios e Referencias são carregadas uma vez, do conteúdo embutido no binário.
 var (
 	Regras      = ler[[]Regra](regrasYAML)
 	Conceitos   = ler[map[string]Conceito](conceitosYAML)
+	Criterios   = ler[map[string]Conceito](criteriosYAML)
 	Referencias = ler[map[string]Referencia](referenciasYAML)
 )
+
+// Explicar devolve a explicação da regra ou, se for do axe-core, a do primeiro critério da WCAG que ela cobre.
+func Explicar(id string, cobre []string) (Conceito, bool) {
+	if c, ok := Conceitos[id]; ok {
+		return c, true
+	}
+	for _, k := range cobre {
+		if c, ok := Criterios[k]; ok {
+			return c, true
+		}
+	}
+	return Conceito{}, false
+}
 
 func ler[T any](b []byte) T {
 	var v T

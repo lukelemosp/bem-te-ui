@@ -1,0 +1,149 @@
+# Explicação dos critérios da WCAG verificados pelo axe-core, exibida no site.
+# Vale para todos os achados do critério. As regras próprias ficam em conceitos.yaml.
+"1.1.1":
+  conceito: Texto alternativo
+  base: norma
+  porque: Quem não vê a imagem depende de um texto que diga o mesmo que ela.
+  medida: Verificamos se imagens e ícones com significado têm um texto alternativo no código.
+  limite: O nível A da WCAG pede uma alternativa em texto. Imagens decorativas devem ser ignoradas por leitores de tela.
+  ressalva: A medida encontra a falta do texto, mas não sabe se ele descreve bem a imagem.
+"1.2.2":
+  conceito: Legendas
+  base: norma
+  porque: Sem legenda, quem não ouve perde o conteúdo do vídeo. Ela também ajuda quem está em um lugar barulhento.
+  medida: Procuramos vídeos sem uma faixa de legendas no código.
+  limite: O nível A da WCAG pede legendas em vídeos gravados que têm som.
+  ressalva: Legendas gravadas na própria imagem não são reconhecidas, e a qualidade do texto precisa ser conferida por uma pessoa.
+"1.3.1":
+  conceito: Estrutura do conteúdo
+  base: norma
+  porque: Listas e tabelas são percebidas pela aparência. Quem usa leitor de tela só as percebe se o código também disser o que elas são.
+  medida: Verificamos se listas, tabelas e componentes têm no código a estrutura que se espera deles.
+  limite: O nível A da WCAG pede que a estrutura vista na tela também exista no código.
+  ressalva: Um texto que só parece título ou lista, sem nenhuma marcação, pode não ser reconhecido.
+"1.3.5":
+  conceito: Preenchimento automático
+  base: norma
+  porque: Quando o campo informa o que espera, o navegador preenche sozinho e poupa digitação e memória.
+  medida: Verificamos se o valor de autocomplete dos campos é válido.
+  limite: O nível AA da WCAG pede essa identificação em campos sobre a própria pessoa, como nome e e-mail.
+  ressalva: Só conferimos o valor quando ele existe. Campos sem autocomplete podem não ser apontados.
+"1.4.1":
+  conceito: Informação além da cor
+  base: norma
+  porque: Quem não distingue certas cores não percebe um link que só muda de cor no meio do texto.
+  medida: Verificamos se links dentro de textos têm sublinhado, outro sinal ou contraste suficiente com as palavras em volta.
+  limite: O nível A da WCAG proíbe usar só a cor. O contraste de 3:1 com o texto ao redor é a alternativa aceita.
+  ressalva: Avaliamos apenas links. Gráficos, avisos e campos com erro precisam ser vistos por uma pessoa.
+"1.4.2":
+  conceito: Som automático
+  base: norma
+  porque: Um som que começa sozinho atrapalha quem ouve o leitor de tela e distrai as demais pessoas.
+  medida: Procuramos áudios e vídeos que tocam sozinhos e não oferecem controle.
+  limite: O nível A da WCAG pede um controle quando o som automático passa de 3 segundos.
+  ressalva: Sons iniciados por código depois do carregamento podem não ser percebidos.
+"1.4.3":
+  conceito: Contraste do texto
+  base: norma
+  porque: Com pouco contraste, o texto fica difícil de ler para quem tem baixa visão ou está sob luz forte.
+  medida: Comparamos a cor do texto com a cor do fundo.
+  limite: O nível AA da WCAG pede 4,5:1, ou 3:1 em textos grandes.
+  ressalva: Textos sobre fotos e degradês podem ficar sem conclusão e precisam ser vistos por uma pessoa.
+"1.4.4":
+  conceito: Ampliação do texto
+  base: norma
+  porque: Muitas pessoas ampliam a página para conseguir ler. Bloquear o zoom impede isso.
+  medida: Verificamos se a página bloqueia ou limita o zoom em telas de toque.
+  limite: O nível AA da WCAG pede que o texto possa chegar a 200% sem perder conteúdo ou função.
+  ressalva: Permitir o zoom não garante que a página ampliada continue utilizável. Isso está no plano de testes.
+"1.4.12":
+  conceito: Espaçamento ajustável
+  base: norma
+  porque: Algumas pessoas leem melhor com mais espaço entre letras, palavras e linhas, e ajustam isso no navegador.
+  medida: Procuramos espaçamentos fixados no próprio elemento de um jeito que impede esse ajuste.
+  limite: O nível AA da WCAG pede que nada se perca quando a pessoa aumenta o espaçamento até os valores da norma.
+  ressalva: Não testamos se textos são cortados ou se sobrepõem depois do ajuste.
+"2.1.1":
+  conceito: Uso pelo teclado
+  base: norma
+  porque: Quem não usa mouse precisa alcançar pelo teclado tudo o que a página oferece.
+  medida: Procuramos áreas roláveis, quadros e mapas de imagem que o teclado não alcança.
+  limite: O nível A da WCAG pede que todas as funções possam ser usadas pelo teclado.
+  ressalva: Alcançar um controle não garante que ele funcione. Usar a página só com o teclado está no plano de testes.
+"2.2.1":
+  conceito: Tempo suficiente
+  base: norma
+  porque: Uma página que se atualiza sozinha interrompe quem lê ou preenche devagar.
+  medida: Procuramos páginas programadas para recarregar ou mudar de endereço depois de um tempo.
+  limite: O nível A da WCAG pede que a pessoa possa desligar, ajustar ou estender o tempo, com poucas exceções.
+  ressalva: Limites de tempo controlados por código, como sessões que expiram, não são percebidos.
+"2.2.2":
+  conceito: Conteúdo em movimento
+  base: norma
+  porque: Texto que pisca ou se move sem parar disputa a atenção e dificulta a leitura.
+  medida: Procuramos os elementos antigos blink e marquee.
+  limite: O nível A da WCAG pede um meio de parar movimentos automáticos que passam de 5 segundos ao lado de outro conteúdo.
+  ressalva: Carrosséis e animações modernas não entram nesta medida e precisam ser vistos por uma pessoa.
+"2.4.1":
+  conceito: Pular blocos repetidos
+  base: norma
+  porque: Sem um atalho, quem usa teclado ou leitor de tela passa pelo menu inteiro em cada página.
+  medida: Verificamos se há um link para pular ao conteúdo, títulos ou regiões que permitam saltar o que se repete.
+  limite: O nível A da WCAG pede um meio de pular blocos que se repetem entre páginas.
+  ressalva: Encontramos o atalho no código, mas não testamos se ele leva ao lugar certo.
+"2.4.2":
+  conceito: Título da página
+  base: norma
+  porque: O título aparece na aba, no histórico e nos favoritos, e ajuda a saber onde se está.
+  medida: Verificamos se a página tem um título.
+  limite: O nível A da WCAG pede um título que descreva o assunto ou a finalidade da página.
+  ressalva: Ter um título não garante que ele seja claro.
+"2.4.4":
+  conceito: Finalidade do link
+  base: norma
+  porque: Um link sem texto é anunciado só como "link", e a pessoa não sabe para onde vai.
+  medida: Verificamos se cada link tem um nome que leitores de tela consigam anunciar.
+  limite: O nível A da WCAG pede que a finalidade do link seja entendida pelo texto dele ou pelo contexto.
+  ressalva: Ter um nome não garante que ele explique o destino.
+"2.5.3":
+  conceito: Nome igual ao que se vê
+  base: norma
+  porque: Quem controla a página pela voz fala o que está escrito no botão. Se o nome no código é outro, o comando pode falhar.
+  medida: Comparamos o texto visível dos controles com o nome que está no código.
+  limite: O nível A da WCAG pede que o nome no código contenha o texto visível.
+  ressalva: Textos dentro de imagens não são comparados.
+"2.5.8":
+  conceito: Tamanho mínimo do alvo
+  base: norma
+  porque: Alvos pequenos e próximos causam toques no lugar errado, sobretudo para quem tem tremor.
+  medida: Medimos o tamanho dos alvos e a distância entre eles.
+  limite: O nível AA da WCAG pede 24 por 24 pixels, ou espaço suficiente em volta.
+  ressalva: É o mínimo da norma, não o tamanho mais confortável. Uma regra própria de ergonomia verifica 44 pixels no celular.
+"3.1.1":
+  conceito: Idioma da página
+  base: norma
+  porque: O leitor de tela escolhe a pronúncia pelo idioma. No idioma errado, a leitura pode ficar incompreensível.
+  medida: Verificamos se o código informa um idioma válido.
+  limite: O nível A da WCAG pede que o idioma da página esteja no código.
+  ressalva: Não comparamos o idioma informado com o do texto.
+"3.1.2":
+  conceito: Trechos em outro idioma
+  base: norma
+  porque: Um trecho em outra língua só é lido com a pronúncia certa se o código avisar.
+  medida: Verificamos se os idiomas informados em trechos da página são válidos.
+  limite: O nível AA da WCAG pede o idioma de trechos em outra língua, exceto nomes próprios e termos já incorporados.
+  ressalva: Trechos em outra língua sem nenhuma indicação não são percebidos.
+"3.3.2":
+  conceito: Rótulos e instruções
+  base: norma
+  porque: Um campo com vários rótulos pode ser anunciado de formas diferentes, e a pessoa não sabe o que preencher.
+  medida: Procuramos campos com mais de um rótulo no código.
+  limite: O nível A da WCAG pede rótulos ou instruções quando é preciso preencher algo.
+  ressalva: Não avaliamos se o texto do rótulo é claro.
+"4.1.2":
+  conceito: Nome e função dos controles
+  base: norma
+  porque: Leitores de tela anunciam o nome, a função e o estado de cada controle. Se faltar algo no código, a pessoa não sabe o que ele faz.
+  medida: Verificamos se botões, campos e outros componentes têm nome e se os atributos ARIA são válidos.
+  limite: O nível A da WCAG pede que nome, função e estado possam ser lidos por outros programas.
+  ressalva: O código pode estar correto e o nome, confuso. O teste com leitor de tela está no plano.
