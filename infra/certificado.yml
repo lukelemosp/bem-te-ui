@@ -1,0 +1,41 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Bem-te-UI - certificado TLS do site
+
+# Fica em us-east-1 porque o CloudFront só aceita certificados dessa região.
+# As descrições evitam acentos, que o CloudFormation troca por "?".
+
+Parameters:
+  Dominio:
+    Type: String
+  ZonaId:
+    Type: AWS::Route53::HostedZone::Id
+  DominioRedirecionado:
+    Type: String
+    Default: ''
+    Description: Opcional. Outro endereco que leva ao principal
+  ZonaRedirecionadaId:
+    Type: String
+    Default: ''
+
+Conditions:
+  Redireciona: !Not [!Equals [!Ref DominioRedirecionado, '']]
+
+Resources:
+  Certificado:
+    Type: AWS::CertificateManager::Certificate
+    Properties:
+      DomainName: !Ref Dominio
+      SubjectAlternativeNames: !If [Redireciona, [!Ref DominioRedirecionado], !Ref AWS::NoValue]
+      ValidationMethod: DNS
+      DomainValidationOptions:
+        - DomainName: !Ref Dominio
+          HostedZoneId: !Ref ZonaId
+        - !If
+          - Redireciona
+          - DomainName: !Ref DominioRedirecionado
+            HostedZoneId: !Ref ZonaRedirecionadaId
+          - !Ref AWS::NoValue
+
+Outputs:
+  CertificadoArn:
+    Value: !Ref Certificado
