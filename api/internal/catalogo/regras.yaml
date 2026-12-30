@@ -1,0 +1,196 @@
+# Regras próprias. As demais verificações de acessibilidade vêm do axe-core.
+# severidade: 1 cosmético, 2 pequeno, 3 grande, 4 catastrófico.
+# cobre: critérios da WCAG ou número da heurística de Nielsen.
+- id: A11Y-teclado
+  categoria: acessibilidade
+  severidade: 4
+  titulo: Há elementos clicáveis que não funcionam por teclado
+  positivo: Elementos clicáveis recebem foco pelo teclado
+  criterio: WCAG 2.1.1, nível A
+  cobre: ["2.1.1"]
+  referencias: [wcag22]
+  correcao: Use button ou a. Se não for possível, adicione tabindex="0", um role e o tratamento das teclas Enter e Espaço.
+  aceite: Todo elemento clicável recebe foco com Tab e responde a Enter.
+- id: A11Y-foco-visivel
+  categoria: acessibilidade
+  severidade: 3
+  titulo: O foco do teclado não aparece em alguns elementos
+  positivo: O foco do teclado é sempre visível
+  criterio: WCAG 2.4.7, nível AA
+  cobre: ["2.4.7"]
+  referencias: [wcag22]
+  correcao: Não remova o contorno padrão sem substituí-lo. Defina um estilo em :focus-visible com contorno de pelo menos 2 px.
+  aceite: Ao navegar com Tab, cada elemento focado muda de aparência.
+- id: A11Y-reflow
+  categoria: acessibilidade
+  severidade: 3
+  titulo: A página exige rolagem horizontal em telas estreitas
+  positivo: O conteúdo se adapta a telas estreitas
+  criterio: WCAG 1.4.10, nível AA
+  cobre: ["1.4.10"]
+  referencias: [wcag22]
+  correcao: Troque larguras fixas por max-width e permita quebra de linha. Tabelas e mapas podem rolar dentro do próprio contêiner.
+  aceite: Com 320 px de largura, a página não rola na horizontal.
+
+- id: ERG-01
+  categoria: ergonomia
+  severidade: 2
+  titulo: Alvos de toque pequenos no celular
+  positivo: Alvos de toque com bom tamanho no celular
+  criterio: Tamanho do alvo (lei de Fitts; WCAG 2.5.5, nível AAA)
+  referencias: [fitts1954, mackenzie1992, parhi2006, wcag22]
+  correcao: Aumente a área tocável com padding ou min-height, mesmo que o desenho do ícone continue igual.
+  aceite: Alvos têm pelo menos 44 × 44 px no celular. Links no meio de um texto são exceção.
+- id: ERG-02
+  categoria: ergonomia
+  severidade: 2
+  titulo: Linhas de texto longas demais
+  positivo: Linhas de texto com comprimento confortável
+  criterio: Legibilidade (WCAG 1.4.8, nível AAA)
+  referencias: [dyson2004, bastien1992, wcag22]
+  correcao: Limite a largura do bloco de texto, por exemplo com max-width de 65ch.
+  aceite: Parágrafos têm até 80 caracteres por linha.
+- id: ERG-03
+  categoria: ergonomia
+  severidade: 2
+  titulo: Textos muito pequenos
+  positivo: Textos com bom tamanho de leitura
+  criterio: Legibilidade (limite definido por este projeto)
+  referencias: [bastien1992]
+  correcao: Use pelo menos 12 px em textos de apoio e 16 px no texto principal.
+  aceite: Nenhum texto visível tem menos de 12 px.
+- id: ERG-04
+  categoria: ergonomia
+  severidade: 1
+  titulo: Entrelinha apertada nos parágrafos
+  positivo: Parágrafos com boa entrelinha
+  criterio: Legibilidade (WCAG 1.4.8, nível AAA)
+  referencias: [bastien1992, wcag22]
+  correcao: Defina line-height de 1.5 ou mais nos parágrafos.
+  aceite: Parágrafos com três linhas ou mais têm entrelinha de pelo menos 1,5.
+- id: ERG-05
+  categoria: ergonomia
+  severidade: 1
+  titulo: Texto justificado
+  positivo: Textos alinhados sem espaços irregulares
+  criterio: Legibilidade (WCAG 1.4.8, nível AAA)
+  referencias: [wcag22]
+  correcao: Troque text-align de justify para start.
+  aceite: Nenhum parágrafo usa alinhamento justificado.
+- id: ERG-06
+  categoria: ergonomia
+  severidade: 1
+  titulo: Frases inteiras em letras maiúsculas
+  positivo: Frases sem excesso de letras maiúsculas
+  criterio: Legibilidade (critérios ergonômicos)
+  referencias: [bastien1992]
+  correcao: Use maiúsculas só no início da frase e em nomes próprios. Para dar destaque, use peso ou tamanho.
+  aceite: Nenhum texto com mais de 25 letras aparece todo em maiúsculas.
+- id: ERG-07
+  categoria: ergonomia
+  severidade: 2
+  titulo: Lista longa de opções sem organização
+  positivo: Listas de opções organizadas
+  criterio: Tempo de escolha (lei de Hick-Hyman)
+  referencias: [hick1952, hyman1953]
+  correcao: Agrupe as opções com optgroup, ordene de um jeito previsível ou ofereça busca.
+  aceite: Listas com mais de 15 opções estão agrupadas ou em ordem alfabética ou numérica.
+- id: ERG-08
+  categoria: ergonomia
+  severidade: 1
+  titulo: Muitas famílias tipográficas
+  positivo: Conjunto tipográfico enxuto
+  criterio: Homogeneidade (limite definido por este projeto)
+  referencias: [bastien1992]
+  correcao: Reduza as famílias e crie hierarquia com tamanho e peso.
+  aceite: A página usa até três famílias tipográficas.
+- id: ERG-09
+  categoria: ergonomia
+  severidade: 2
+  titulo: Rótulo mais perto de outro campo do que do seu
+  positivo: Rótulos próximos dos seus campos
+  criterio: Proximidade (Gestalt)
+  referencias: [wagemans2012, bastien1992]
+  correcao: Diminua o espaço entre o rótulo e o seu campo ou aumente o espaço entre os grupos.
+  aceite: Cada rótulo está mais perto do próprio campo do que do campo anterior.
+
+- id: HEU-01
+  categoria: heuristicas
+  severidade: 2
+  titulo: A navegação não indica a página atual
+  positivo: A navegação mostra a página atual
+  criterio: "Heurística 1: visibilidade do estado do sistema"
+  cobre: ["1"]
+  referencias: [nielsen1994]
+  correcao: Marque o link da página atual com aria-current="page" e dê a ele um estilo próprio.
+  aceite: O link da página atual tem aria-current e aparência diferente dos demais.
+- id: HEU-02
+  categoria: heuristicas
+  severidade: 3
+  titulo: Textos técnicos ou provisórios visíveis
+  positivo: Nenhum texto técnico ou provisório à vista
+  criterio: "Heurística 2: correspondência com o mundo real"
+  cobre: ["2"]
+  referencias: [nielsen1994]
+  correcao: Troque o texto por conteúdo real ou por uma mensagem que a pessoa entenda.
+  aceite: A página não exibe termos como undefined, NaN ou Lorem ipsum.
+- id: HEU-03
+  categoria: heuristicas
+  severidade: 3
+  titulo: Janela aberta ao carregar sem botão de fechar
+  positivo: Janelas podem ser fechadas
+  criterio: "Heurística 3: controle e liberdade"
+  cobre: ["3"]
+  referencias: [nielsen1994]
+  correcao: Inclua um botão de fechar visível e permita fechar com Esc.
+  aceite: Toda janela aberta tem um botão que a fecha.
+- id: HEU-04
+  categoria: heuristicas
+  severidade: 1
+  titulo: Títulos do mesmo nível com tamanhos diferentes
+  positivo: Títulos do mesmo nível são consistentes
+  criterio: "Heurística 4: consistência e padrões"
+  cobre: ["4"]
+  referencias: [nielsen1994]
+  correcao: Use um único tamanho para cada nível de título na mesma região da página.
+  aceite: Títulos do mesmo nível têm até dois tamanhos.
+- id: HEU-05
+  categoria: heuristicas
+  severidade: 2
+  titulo: Links com o mesmo texto levam a lugares diferentes
+  positivo: Links de mesmo texto levam ao mesmo lugar
+  criterio: "Heurística 4: consistência e padrões"
+  cobre: ["4"]
+  referencias: [nielsen1994]
+  correcao: Escreva no link para onde ele leva ou complete o nome com aria-label.
+  aceite: Links com o mesmo nome têm o mesmo destino.
+- id: HEU-06
+  categoria: heuristicas
+  severidade: 2
+  titulo: Campos sem o tipo adequado
+  positivo: Campos com o tipo adequado
+  criterio: "Heurística 5: prevenção de erros"
+  cobre: ["5"]
+  referencias: [nielsen1994]
+  correcao: Use type="email", "tel", "url" ou "password" conforme o dado. O navegador ajuda a validar e mostra o teclado certo.
+  aceite: Campos de e-mail, telefone, endereço web e senha usam o tipo correspondente.
+- id: HEU-07
+  categoria: heuristicas
+  severidade: 2
+  titulo: Campos em que o rótulo some ao digitar
+  positivo: Rótulos continuam visíveis ao digitar
+  criterio: "Heurística 6: reconhecer em vez de lembrar"
+  cobre: ["6"]
+  referencias: [nielsen1994]
+  correcao: Mantenha um rótulo visível fora do campo. Use placeholder só para exemplos.
+  aceite: Todo campo tem um rótulo visível quando está preenchido.
+- id: HEU-08
+  categoria: heuristicas
+  severidade: 1
+  titulo: Não há caminho visível para ajuda ou contato
+  positivo: Há um caminho para ajuda ou contato
+  criterio: "Heurística 10: ajuda e documentação"
+  cobre: ["10"]
+  referencias: [nielsen1994]
+  correcao: Inclua no menu ou no rodapé um link de ajuda, contato ou perguntas frequentes.
+  aceite: A página tem um link de ajuda, contato, suporte ou similar.

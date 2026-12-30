@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Página bem feita</title>
+<style>
+:root { color-scheme: light dark; --f: #fff; --t: #222; --d: #0b4f8a; }
+@media (prefers-color-scheme: dark) { :root { --f: #181818; --t: #eee; --d: #9ccfff; } }
+body { margin: 0; padding: 16px; font: 16px/1.6 sans-serif; background: var(--f); color: var(--t); }
+p { max-width: 60ch; } nav a, footer a, button { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; padding: 0 12px; }
+a { color: var(--d); } [aria-current] { font-weight: bold; } :focus-visible { outline: 3px solid var(--d); outline-offset: 2px; }
+label { display: block; margin: 24px 0 4px; } input { font: inherit; height: 48px; width: 100%; max-width: 320px; box-sizing: border-box; }
+.gaveta { position: fixed; inset: 0 auto 0 0; width: 280px; transform: translateX(-104%); } .gaveta button { min-height: 0; height: 12px; font-size: 8px; }
+</style>
+</head>
+<body>
+<header><nav aria-label="Principal"><a href="/boa.html" aria-current="page">Início</a> <a href="/sobre">Sobre</a></nav></header>
+<main>
+<h1>Uma página bem feita</h1>
+<p>Este parágrafo é longo o bastante para ocupar várias linhas em qualquer uma das telas avaliadas, com um comprimento de linha confortável, boa entrelinha e contraste adequado nos temas claro e escuro. Assim, nada aqui deveria ser apontado.</p>
+<form action="/enviar"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required><p><button>Enviar</button></p></form>
+</main>
+<footer><a href="/ajuda">Ajuda e contato</a></footer>
+<div class="gaveta" style="visibility: visible"><button tabindex="-1">Menu recolhido</button></div>
+</body>
+</html>

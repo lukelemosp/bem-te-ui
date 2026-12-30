@@ -1,0 +1,12 @@
+{
+  "lang": "pt_BR",
+  "rules": {
+    "aria-braille-equivalent": {"help": "Atributos ARIA para braille devem ter um equivalente fora do braille", "description": "Dê um nome acessível comum a todo elemento que use aria-braillelabel ou aria-brailleroledescription."},
+    "aria-conditional-attr": {"help": "Atributos ARIA devem respeitar a função do elemento", "description": "Use cada atributo ARIA como a especificação descreve para a função do elemento."},
+    "aria-deprecated-role": {"help": "Funções ARIA obsoletas não devem ser usadas", "description": "Troque as funções ARIA obsoletas pelas atuais ou por elementos HTML."},
+    "aria-prohibited-attr": {"help": "Elementos só devem usar atributos ARIA permitidos para a sua função", "description": "Remova os atributos ARIA proibidos para a função do elemento, como aria-label em um span sem função."},
+    "aria-tab-name": {"help": "Abas devem ter um nome acessível", "description": "Dê a cada aba (role=\"tab\") um texto visível ou um aria-label."},
+    "summary-name": {"help": "Elementos summary devem ter texto", "description": "Escreva no summary um texto que diga o que será aberto."},
+    "target-size": {"help": "Alvos de toque devem ter 24 px ou espaço suficiente ao redor", "description": "Aumente o alvo para pelo menos 24 × 24 px ou afaste-o dos vizinhos."}
+  }
+}

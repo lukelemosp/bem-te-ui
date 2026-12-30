@@ -2,7 +2,7 @@
 
 Avaliador de interface humano-computador: ferramenta open source e gratuita para avaliar interfaces de software com base em Interação Humano-Computador (IHC). Você informa um link ou envia arquivos e recebe um relatório em Markdown e PDF, pronto para ser lido por pessoas e por agentes que farão as correções.
 
-> **Em desenvolvimento.** Ainda não há versão utilizável. O que segue descreve o que está sendo construído.
+> **Em desenvolvimento.** O site ainda não está no ar. A linha de comando já avalia páginas por endereço.
 
 ## Princípios
 
@@ -10,6 +10,22 @@ Avaliador de interface humano-computador: ferramenta open source e gratuita para
 - **Gratuito:** as regras automáticas não dependem de IA. A análise por IA é opcional e independe de provedor.
 - **Transparente:** cada achado informa o critério, a referência e como foi obtido (medido, inferido por IA ou pendente de verificação humana).
 - **Honesto sobre limites:** a ferramenta não simula usuários nem substitui avaliadores humanos.
+
+## Como usar
+
+É preciso ter o [Go](https://go.dev/dl/) e o Chrome, o Edge ou o Chromium instalados.
+
+```sh
+cd api
+go run ./cmd/bemteui -saida relatorios https://exemplo.com
+```
+
+Opções:
+
+- `-formatos md,pdf,json,testes`: escolhe os arquivos gerados. O padrão é `md,pdf`; `testes` gera um arquivo para Playwright.
+- `-rede-local`: permite avaliar `localhost` e endereços internos, bloqueados por padrão.
+
+A página é aberta em desktop, celular e tema escuro. O avaliador só observa: não clica nem envia formulários.
 
 ## O que está previsto
 
@@ -30,4 +46,4 @@ Svelte 5 no front-end e Go no motor de avaliação.
 
 ## Licença
 
-[MIT](LICENSE). Os materiais citados pertencem aos seus autores.
+[MIT](LICENSE). O [axe-core](https://github.com/dequelabs/axe-core), incluído no motor, usa a licença MPL 2.0. Os materiais citados pertencem aos seus autores.

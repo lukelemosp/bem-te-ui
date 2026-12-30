@@ -1,0 +1,93 @@
+package avaliacao_test
+
+import (
+	"bytes"
+	"context"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/lukelemosp/bem-te-ui/api/internal/avaliacao"
+	"github.com/lukelemosp/bem-te-ui/api/internal/modelo"
+	"github.com/lukelemosp/bem-te-ui/api/internal/navegador"
+	"github.com/lukelemosp/bem-te-ui/api/internal/saida"
+)
+
+func TestPaginas(t *testing.T) {
+	if testing.Short() {
+		t.Skip("abre um navegador")
+	}
+	srv := httptest.NewServer(http.FileServer(http.Dir("testdata")))
+	defer srv.Close()
+	nav, err := navegador.Abrir(context.Background(), true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer nav.Fechar()
+	avaliar := func(t *testing.T, nome string) *modelo.Relatorio {
+		t.Helper()
+		r, err := nav.Coletar(srv.URL+"/"+nome, navegador.Opcoes{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(r.Coletas) != 3 {
+			t.Fatalf("esperava 3 telas, obteve %d: %v", len(r.Coletas), r.Avisos)
+		}
+		return avaliacao.Montar(srv.URL+"/"+nome, r, time.Now())
+	}
+
+	t.Run("boa", func(t *testing.T) {
+		r := avaliar(t, "boa.html")
+		for _, v := range r.Achados() {
+			t.Errorf("falso positivo: %s %+v", v.ID, v.Ocorrencias)
+		}
+		for _, c := range r.Categorias {
+			if c.Nota == nil || *c.Nota != 100 {
+				t.Errorf("%s deveria ter nota 100: %+v", c.ID, c)
+			}
+		}
+	})
+
+	t.Run("ruim", func(t *testing.T) {
+		r := avaliar(t, "ruim.html")
+		achou := map[string]bool{}
+		for _, v := range r.Achados() {
+			achou[v.ID] = true
+			if v.Titulo == "" || v.Correcao == "" || v.Aceite == "" || len(v.Ocorrencias) == 0 {
+				t.Errorf("achado incompleto: %+v", v)
+			}
+		}
+		for _, id := range []string{
+			"A11Y-html-has-lang", "A11Y-image-alt", "A11Y-color-contrast", "A11Y-teclado", "A11Y-foco-visivel", "A11Y-reflow",
+			"ERG-01", "ERG-02", "ERG-03", "ERG-04", "ERG-05", "ERG-06", "HEU-01", "HEU-02", "HEU-05", "HEU-06", "HEU-07", "HEU-08",
+		} {
+			if !achou[id] {
+				t.Errorf("não detectou %s", id)
+			}
+		}
+
+		md := saida.Markdown(r)
+		if strings.Contains(md, "\n```") || !strings.Contains(md, "```` <script>") {
+			t.Error("o título da página escapou da cerca no Markdown")
+		}
+		h, err := saida.HTML(r)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if strings.Contains(h, "<script>alert") {
+			t.Error("o título da página não foi escapado no HTML")
+		}
+		pdf, err := nav.PDF(h)
+		if err != nil || !bytes.HasPrefix(pdf, []byte("%PDF")) {
+			t.Errorf("PDF inválido: %v", err)
+		}
+	})
+
+	t.Run("credencial fora do relatório", func(t *testing.T) {
+		if s := avaliacao.SemCredencial("https://ana:segredo@exemplo.com/a#x"); s != "https://exemplo.com/a" {
+			t.Error(s)
+		}
+	})
+}
