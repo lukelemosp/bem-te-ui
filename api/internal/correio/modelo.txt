@@ -1,0 +1,14 @@
+{{.Titulo}}
+
+{{range .Paragrafos}}{{.}}
+
+{{end}}{{with .Botao}}{{.Texto}}:
+{{.Endereco}}
+
+{{end}}{{with .Aviso}}{{.}}
+
+{{end}}--
+Bem-te-UI
+{{.Motivo}}
+Site: https://bemteui.com.br/
+Privacidade: https://bemteui.com.br/privacidade/
