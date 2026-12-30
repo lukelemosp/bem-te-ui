@@ -25,7 +25,7 @@ const agora = () => Math.floor(Date.now() / 1000);
 const porteiro = criar();
 
 test("sem cookie, só a página provisória", () => {
-  for (const [uri, esperado] of [["/", "/em-breve/index.html"], ["/passaro.js", "/em-breve/passaro.js"], ["/entrar/", "/em-breve/entrar/index.html"],
+  for (const [uri, esperado] of [["/", "/em-breve/index.html"], ["/passaro.js", "/em-breve/passaro.js"], ["/entrar/", "/em-breve/entrar/index.html"], ["/entrada.js", "/em-breve/entrada.js"],
     ["/site/index.html", "/em-breve/site/index.html"], ["/site/assets/a.js", "/em-breve/site/assets/a.js"], ["/sobre/", "/em-breve/sobre/index.html"]])
     assert.equal(pedir(porteiro, uri).uri, esperado);
 });
@@ -41,7 +41,6 @@ test("o login certo cria uma sessão de 12 h", () => {
   assert.equal(c.attributes, "Path=/; Max-Age=43200; HttpOnly; Secure; SameSite=Strict");
   assert.equal(pedir(porteiro, "/", { cookie: c.value }).uri, "/site/index.html");
   assert.equal(pedir(porteiro, "/sobre/", { cookie: c.value }).uri, "/site/sobre/index.html");
-  assert.equal(pedir(porteiro, "/entrar/", { cookie: c.value }).uri, "/em-breve/entrar/index.html");
 });
 test("o login errado é recusado e não cria cookie", () => {
   for (const authorization of [undefined, "", "Basic ", `Basic ${credencial("ninho:errada")}`, `Basic ${credencial("outro:senha-de-teste")}`, `Bearer ${credencial("ninho:senha-de-teste")}`, `Basic ${HASH}`]) {

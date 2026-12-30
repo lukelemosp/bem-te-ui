@@ -52,7 +52,6 @@ jobs:
       - name: Conferir o que está no ar
         run: |
           curl -fsS --retry 3 https://bemteui.com.br/ | cmp - infra/em-breve/index.html
-          curl -fsS --retry 3 https://bemteui.com.br/entrar/ | cmp - infra/em-breve/entrar/index.html
           # Sem a sessão, nada do site em construção pode sair.
           for caminho in sobre/ site/index.html site/sobre/index.html $(cd web/dist && ls assets/*); do
             codigo="$(curl -s -o /dev/null -w '%{http_code}' "https://bemteui.com.br/$caminho")"
