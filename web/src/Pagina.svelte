@@ -11,13 +11,14 @@
     ["/relatorio/", "Relatório"],
     ["/marca/", "Marca"],
     ["/ia/", "Análise por IA"],
+    ["/conhecimento/", "Base de conhecimento"],
     ["/sobre/", "Sobre"],
   ];
 </script>
 
 {#snippet links()}
   {#each secoes as [endereco, nome]}
-    <li><a href={endereco} aria-current={endereco === caminho ? "page" : undefined}>{nome}</a></li>
+    <li><a href={endereco} aria-current={endereco === caminho ? "page" : endereco !== "/" && caminho.startsWith(endereco) ? "true" : undefined}>{nome}</a></li>
   {/each}
 {/snippet}
 

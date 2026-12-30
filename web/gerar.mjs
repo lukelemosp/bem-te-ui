@@ -5,7 +5,7 @@ import { build, createServer } from "vite";
 await build();
 const manifesto = JSON.parse(await readFile("dist/.vite/manifest.json", "utf8"));
 await rm("dist/.vite", { recursive: true });
-const arquivos = { js: `/${manifesto["src/cliente.js"].file}`, css: `/${manifesto["src/estilo.css"].file}` };
+const arquivos = { cliente: `/${manifesto["src/cliente.js"].file}`, video: `/${manifesto["src/video.js"].file}`, css: `/${manifesto["src/estilo.css"].file}` };
 
 const servidor = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: "custom" });
 try {

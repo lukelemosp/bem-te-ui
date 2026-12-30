@@ -1,26 +1,46 @@
 import { render } from "svelte/server";
 import Pagina from "./Pagina.svelte";
+import { temas } from "./conhecimento/temas.js";
+import Conhecimento from "./paginas/Conhecimento.svelte";
 import EmObras from "./paginas/EmObras.svelte";
 import Inicio from "./paginas/Inicio.svelte";
+import Privacidade from "./paginas/Privacidade.svelte";
 import Sobre from "./paginas/Sobre.svelte";
+import Tema from "./paginas/Tema.svelte";
 
-/** @type {Record<string, {titulo: string, descricao: string, conteudo: import("svelte").Component, dados?: object, interativa?: boolean}>} */
+/** @type {Record<string, {titulo: string, descricao: string, conteudo: import("svelte").Component, dados?: object, script?: "cliente" | "video"}>} */
 export const rotas = {
   "/": {
     titulo: "Bem-te-UI: avalie sua interface de graça",
     descricao: "Informe o endereço da sua interface e veja o que pode melhorar: o local exato, o valor medido e o valor esperado. Gratuito e sem guardar seus dados.",
     conteudo: Inicio,
-    interativa: true,
+    script: "cliente",
   },
   "/sobre/": {
     titulo: "Sobre · Bem-te-UI",
-    descricao: "Como o Bem-te-UI avalia, em que literatura se baseia, onde as fontes divergem e o que ele não consegue concluir.",
+    descricao: "O que é o Bem-te-UI, de onde ele veio e onde encontrar o código, as referências e a base de conhecimento.",
     conteudo: Sobre,
   },
   "/relatorio/": emObras("Relatório", "Aqui vai ficar o resultado da avaliação, com o que pode melhorar e como ajustar."),
   "/marca/": emObras("Marca", "Aqui você vai poder comparar a interface com a identidade da sua marca."),
   "/ia/": emObras("Análise por IA", "Aqui você vai poder complementar a avaliação com o modelo ou agente que preferir."),
-  "/privacidade/": emObras("Privacidade", "Aqui vamos explicar, em detalhe, o que acontece com o que você envia. O princípio já está definido: nada é armazenado."),
+  "/privacidade/": {
+    titulo: "Privacidade · Bem-te-UI",
+    descricao: "O que acontece com o que você envia ao Bem-te-UI, hoje e quando a avaliação pelo site estiver no ar.",
+    conteudo: Privacidade,
+  },
+  "/conhecimento/": {
+    titulo: "Base de conhecimento · Bem-te-UI",
+    descricao: "O que cada categoria do relatório avalia, em que se baseia e como sai o resultado, em vídeo e em texto.",
+    conteudo: Conhecimento,
+  },
+  ...Object.fromEntries(temas.map((tema) => [`/conhecimento/${tema.id}/`, {
+    titulo: `${tema.nome} · Base de conhecimento · Bem-te-UI`,
+    descricao: `${tema.resumo} Veja como funciona, o que é verificado e em que a avaliação se baseia.`,
+    conteudo: Tema,
+    dados: { tema },
+    script: tema.duracao ? "video" : undefined,
+  }])),
 };
 
 function emObras(nome, texto) {
@@ -30,7 +50,7 @@ function emObras(nome, texto) {
 /**
  * Monta o HTML completo de uma página.
  * @param {string} caminho
- * @param {{js: string, css: string}} arquivos
+ * @param {{cliente: string, video: string, css: string}} arquivos
  */
 export function montar(caminho, arquivos) {
   const rota = rotas[caminho];
@@ -48,7 +68,7 @@ export function montar(caminho, arquivos) {
 <link rel="icon" href="/icone.svg" type="image/svg+xml">
 <link rel="preload" href="/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${arquivos.css}">
-${rota.interativa ? `<script type="module" src="${arquivos.js}"></script>\n` : ""}</head>
+${rota.script ? `<script type="module" src="${arquivos[rota.script]}"></script>\n` : ""}</head>
 <body>
 ${body}
 </body>

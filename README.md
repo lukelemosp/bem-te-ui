@@ -61,4 +61,4 @@ Svelte 5 no front-end e Go no motor de avaliação.
 
 ## Licença
 
-[MIT](LICENSE). O [axe-core](https://github.com/dequelabs/axe-core), incluído no motor, usa a licença MPL 2.0. As fontes Nunito e JetBrains Mono usam a SIL Open Font License. Os materiais citados pertencem aos seus autores.
+[MIT](LICENSE). O [axe-core](https://github.com/dequelabs/axe-core), incluído no motor, usa a licença MPL 2.0. A fonte Nunito usa a SIL Open Font License. Os materiais citados pertencem aos seus autores.
