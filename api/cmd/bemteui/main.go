@@ -33,6 +33,18 @@ func executar() error {
 	pasta := flag.String("saida", ".", "pasta em que os arquivos serão gravados")
 	formatos := flag.String("formatos", "md,pdf", "formatos separados por vírgula: md, pdf, json, testes")
 	local := flag.Bool("rede-local", false, "permite avaliar localhost e endereços da rede interna")
+	var anteriores []*avaliacao.Anterior
+	flag.Func("anterior", "relatório de uma avaliação anterior, em .md ou .json (pode repetir)", func(c string) error {
+		b, err := os.ReadFile(c)
+		if err != nil {
+			return err
+		}
+		a, err := avaliacao.LerAnterior(b)
+		if err == nil {
+			anteriores = append(anteriores, a)
+		}
+		return err
+	})
 	flag.Usage = func() {
 		fmt.Fprintln(flag.CommandLine.Output(), "Uso: bemteui [opções] <endereço>")
 		flag.PrintDefaults()
@@ -74,11 +86,14 @@ func executar() error {
 	}
 	agora := time.Now()
 	rel := avaliacao.Montar(u.String(), res, agora)
+	if err := avaliacao.Comparar(rel, anteriores); err != nil {
+		return err
+	}
 
 	if err := os.MkdirAll(*pasta, 0o755); err != nil {
 		return err
 	}
-	base := filepath.Join(*pasta, "bem-te-ui-"+foraDoNome.ReplaceAllString(u.Hostname(), "-")+"-"+agora.Format("2006-01-02"))
+	base := filepath.Join(*pasta, "bem-te-ui-"+foraDoNome.ReplaceAllString(u.Hostname(), "-")+"-"+agora.Format("2006-01-02-1504"))
 	gravar := func(sufixo string, b []byte) error {
 		if err := os.WriteFile(base+sufixo, b, 0o644); err != nil {
 			return err

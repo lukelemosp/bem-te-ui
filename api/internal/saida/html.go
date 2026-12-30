@@ -15,8 +15,10 @@ var paginaHTML string
 var pagina = template.Must(template.New("relatorio").Funcs(template.FuncMap{
 	"nota":   nota,
 	"efeito": Efeito,
-	"como":   func(s string) string { return comoNome[s] },
-	"resto":  func(v modelo.Verificacao) int { return v.Total - len(v.Ocorrencias) },
+	"par":    par, "dia": dia, "grupos": grupos,
+	"notaComparacao": func() string { return notaComparacao },
+	"como":           func(s string) string { return comoNome[s] },
+	"resto":          func(v modelo.Verificacao) int { return v.Total - len(v.Ocorrencias) },
 	"imagem": func(s string) template.URL {
 		if strings.HasPrefix(s, "data:image/jpeg;base64,") { // só as capturas feitas por nós
 			return template.URL(s)

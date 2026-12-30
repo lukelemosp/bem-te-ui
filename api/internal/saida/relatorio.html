@@ -23,6 +23,7 @@ a { color: #1B5F55; } .sec { color: #655B52; } .peq { font-size: 9pt; }
 .selo { display: inline-block; border-radius: 9pt; padding: 1pt 8pt; font-size: 8.5pt; font-weight: 700; margin-bottom: 4pt; }
 .s1 { color: #5A524A; background: #EDE6DB; } .s2 { color: #73540A; background: #FBEFC9; } .s3 { color: #94431A; background: #FBE3D2; } .s4 { color: #96303A; background: #F9DEDD; }
 .oc li { margin-bottom: 4pt; break-inside: avoid; }
+table { border-collapse: collapse; width: 100%; margin-bottom: 9pt; } th, td { text-align: left; padding: 4pt 6pt; border-bottom: 1px solid #E8DDCD; }
 .teste { break-inside: avoid; margin-bottom: 11pt; }
 </style>
 </head>
@@ -39,6 +40,14 @@ a { color: #1B5F55; } .sec { color: #655B52; } .peq { font-size: 9pt; }
 
 <div class="telas">{{range .R.Telas}}{{if .Captura}}<figure{{if lt .Largura 600}} class="m"{{end}}><img src="{{imagem .Captura}}" alt="Captura da página: {{.Nome}}"><figcaption class="sec peq">{{.Nome}}</figcaption></figure>{{end}}{{end}}</div>
 {{if .R.Avisos}}<h2>Avisos</h2><ul>{{range .R.Avisos}}<li>{{.}}</li>{{end}}</ul>{{end}}
+
+{{with .R.Historico}}<h2>Evolução</h2>
+<p class="sec peq">{{notaComparacao}}</p>
+<table class="peq"><thead><tr><th scope="col">Avaliação</th><th scope="col">Achados</th>{{range $.R.Categorias}}<th scope="col">{{.Nome}}</th>{{end}}</tr></thead>
+<tbody>{{range $p := .Pontos}}<tr><th scope="row">{{dia .Data}}{{if .OutraPagina}} (outro endereço){{end}}</th><td>{{.Achados}}</td>{{range $.R.Categorias}}<td>{{par (index $p.Notas .ID)}}</td>{{end}}</tr>{{end}}
+<tr><th scope="row">Agora</th><td>{{len $.Achados}}</td>{{range $.R.Categorias}}<td></td>{{end}}</tr></tbody></table>
+<p><b>Desde a avaliação anterior mais recente</b></p>
+{{range grupos .}}<p>{{.Nome}}: {{len .Itens}}</p><ul class="peq">{{range .Itens}}<li>{{.Titulo}} <span class="sec">({{.ID}})</span></li>{{end}}</ul>{{else}}<p>Nada falhava antes, e nada falha agora.</p>{{end}}{{end}}
 
 <h2>O que já funciona bem</h2>
 {{if .Bons}}<ul>{{range .Bons}}<li>{{.Positivo}}</li>{{end}}</ul>{{else}}<p>Nenhuma verificação foi aprovada por completo.</p>{{end}}

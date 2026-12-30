@@ -23,6 +23,7 @@ go run ./cmd/bemteui -saida relatorios https://exemplo.com
 Opções:
 
 - `-formatos md,pdf,json,testes`: escolhe os arquivos gerados. O padrão é `md,pdf`; `testes` gera um arquivo para Playwright.
+- `-anterior relatorio.md`: compara com uma avaliação que você já baixou, em `.md` ou `.json`. Repita a opção para incluir várias.
 - `-rede-local`: permite avaliar `localhost` e endereços internos, bloqueados por padrão.
 
 A página é aberta em desktop, celular e tema escuro. O avaliador só observa: não clica nem envia formulários.

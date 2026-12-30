@@ -91,6 +91,39 @@ type Tela struct {
 	Captura string `json:"captura,omitempty"` // data URI JPEG
 }
 
+// Mudanca é uma verificação cuja situação importa na comparação.
+type Mudanca struct {
+	ID     string `json:"id"`
+	Titulo string `json:"titulo"`
+}
+
+// Par guarda a nota antes e agora, só com as verificações concluídas nas duas vezes.
+type Par struct {
+	Antes  *int `json:"antes"`
+	Agora  *int `json:"agora"`
+	Comuns int  `json:"comuns"`
+}
+
+// Ponto é uma avaliação anterior.
+type Ponto struct {
+	Data        string         `json:"data"`
+	Alvo        string         `json:"alvo"`
+	OutraPagina bool           `json:"outraPagina,omitempty"`
+	Achados     int            `json:"achados"`
+	Notas       map[string]Par `json:"notas"`
+}
+
+// Historico compara esta avaliação com as anteriores. As listas usam a mais recente delas.
+type Historico struct {
+	Pontos     []Ponto   `json:"pontos"`
+	Resolvidos []Mudanca `json:"resolvidos,omitempty"`
+	Persistem  []Mudanca `json:"persistem,omitempty"`
+	Novos      []Mudanca `json:"novos,omitempty"`
+	Voltaram   []Mudanca `json:"voltaram,omitempty"`
+	AConfirmar []Mudanca `json:"aConfirmar,omitempty"`
+	SemBase    []Mudanca `json:"semBase,omitempty"`
+}
+
 // Relatorio é a saída completa de uma avaliação.
 type Relatorio struct {
 	Versao       string        `json:"versao"`
@@ -102,6 +135,7 @@ type Relatorio struct {
 	Verificacoes []Verificacao `json:"verificacoes"`
 	Testes       []Teste       `json:"testes"`
 	Avisos       []string      `json:"avisos,omitempty"`
+	Historico    *Historico    `json:"historico,omitempty"`
 }
 
 // Achados devolve só as verificações reprovadas, na ordem em que estão no relatório.
