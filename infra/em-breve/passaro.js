@@ -36,20 +36,38 @@ export function quadro(t) {
 }
 
 if (typeof document !== "undefined") {
-  const cena = document.querySelector("#cena"), botao = document.querySelector("#repetir");
-  let pedido = 0;
-  const pousar = () => {
-    cancelAnimationFrame(pedido);
+  const cena = document.querySelector("#cena"), repetir = document.querySelector("#repetir"), pausar = document.querySelector("#pausar");
+  let pedido = 0, espera = 0, pausado = false;
+  const parar = () => { cancelAnimationFrame(pedido); clearTimeout(espera); };
+  const animar = (dur, desenha, fim) => {
     const inicio = performance.now();
     const passo = (agora) => {
-      const t = Math.min(FIM, (agora - inicio) / 1000);
-      cena.innerHTML = quadro(t);
-      if (t < FIM) pedido = requestAnimationFrame(passo);
+      const t = Math.min(dur, Math.max(0, agora - inicio) / 1000);
+      desenha(t);
+      if (t < dur) pedido = requestAnimationFrame(passo); else fim();
     };
     pedido = requestAnimationFrame(passo);
   };
-  botao.hidden = false;
-  botao.addEventListener("click", pousar);
+  const olho = (p) => cena.querySelector("ellipse").setAttribute("ry", mix(4, .5, p));
+  const piscar = (fim) => animar(.17, (t) => olho(pulso(t, 0, .17)), fim);
+  // Pisca em intervalos de 1,2 a 5,5 segundos; às vezes, duas vezes seguidas.
+  const vigiar = () => {
+    espera = setTimeout(() => piscar(() => {
+      if (Math.random() < .25) espera = setTimeout(() => piscar(vigiar), 110); else vigiar();
+    }), 1200 + Math.random() * 4300);
+  };
+  const mostrar = (p) => {
+    pausado = p;
+    pausar.setAttribute("aria-label", p ? "Continuar a animação" : "Pausar a animação");
+    pausar.classList.toggle("parado", p);
+  };
+  const pousar = () => { parar(); mostrar(false); animar(FIM, (t) => { cena.innerHTML = quadro(t); }, vigiar); };
+  repetir.addEventListener("click", pousar);
+  pausar.addEventListener("click", () => {
+    if (pausado) { mostrar(false); vigiar(); return; }
+    parar(); mostrar(true); cena.innerHTML = quadro(FIM);
+  });
+  repetir.hidden = pausar.hidden = false;
   // Quem pede menos movimento vê o pássaro parado e só anima se quiser.
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) pousar();
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) mostrar(true); else pousar();
 }
