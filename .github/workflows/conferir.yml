@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+env:
+  # O Ubuntu 24.04 bloqueia o isolamento do Chrome. Aqui só abrimos páginas deste repositório.
+  BEMTEUI_SEM_SANDBOX: '1'
+
 jobs:
   motor:
     runs-on: ubuntu-24.04
